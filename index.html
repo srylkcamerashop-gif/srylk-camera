@@ -75,16 +75,15 @@ const SUPABASE_CONFIG = { url: "https://qdxhadubnykuzanhvhlm.supabase.co", anonK
 /* ===================================================== */
 
 const T=(a,b,c,d,e,f)=>({p:[a,b,c,d],p4:e,x:f});
-const H='https://ibb.co';
 const CAMS=[
-  {id:'ixy30s',n:'Canon IXY 30S',i:H+'PzCV0WSR/Srylk-3.png',t:T(320,520,720,1080,900,180)},
-  {id:'ixy31s',n:'Canon IXY 31S',i:H+'mMmXws6/Srylk-2.png',t:T(320,520,720,1080,900,180)},
-  {id:'ixy930',n:'Canon IXY 930IS',i:H+'LXKZwMY5/Srylk-5.png',t:T(320,520,720,1080,900,180)},
-  {id:'m10',n:'Canon EOS M10',i:H+'ZpF6dj71/Srylk-6.png',t:T(320,520,720,1080,900,180)},
-  {id:'ixy210',n:'Canon IXY 210 WiFi',i:H+'KzDwbWfq/Srylk-4.png',t:T(220,360,510,710,610,140)},
-  {id:'mini13',n:'Instax Mini 13',i:H+'Qj3s3TWs/Srylk-7.png',t:T(150,280,400,650,520,120)}
+  {id:'ixy30s',n:'Canon IXY 30S',...T(320,520,720,1080,900,180)},
+  {id:'ixy31s',n:'Canon IXY 31S',...T(320,520,720,1080,900,180)},
+  {id:'ixy930',n:'Canon IXY 930IS',...T(320,520,720,1080,900,180)},
+  {id:'m10',n:'Canon EOS M10',...T(320,520,720,1080,900,180)},
+  {id:'ixy210',n:'Canon IXY 210 WiFi',...T(220,360,510,710,610,140)},
+  {id:'mini13',n:'Instax Mini 13',...T(150,280,400,650,520,120)}
 ];
-const FILM=400, FILM_IMG=H+'TDXsHD14/Srylk-8.png', PRINTS=[{k:1,p:50},{k:3,p:120},{k:10,p:400}];
+const FILM=400,PRINTS=[{k:1,p:50},{k:3,p:120},{k:10,p:400}];
 const PROMOS=[{id:'none',t:'ไม่ใช้โปรโมชั่น'},{id:'stu',t:'ส่วนลดนักเรียน 10%',proof:'รูปบัตรนักเรียน',pc:.1},{id:'uni',t:'ส่วนลดนักศึกษา 10%',proof:'รูปบัตรนักศึกษา',pc:.1},{id:'bd',t:'เช่าในเดือนเกิด ลด 20 บาท',proof:'หลักฐานวันเกิด/บัตร ปชช.',a:20},{id:'rv',t:'ส่งรูปรีวิวให้ร้าน ลด 10 บาท',proof:'หลักฐานการรีวิว',a:10},{id:'l10',t:'เช่าครบ 10 ครั้ง ลด 100 บาท',proof:'หลักฐานประวัติการเช่า/แชต',a:100}];
 const FINES={ixy30s:13000,ixy31s:10000,ixy930:10000,m10:9000,ixy210:8000,mini13:2690};
 const TIMES=[];for(let h=9;h<=20;h++){TIMES.push(h+':00');if(h<20)TIMES.push(h+':30')}
