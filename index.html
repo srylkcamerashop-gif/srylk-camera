@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>srylk_camera | เช่ากล้อง</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1e8;--card:#fffaf4;--pk:#ffd3df;--pk2:#ff9fb9;--ink:#4b2a39;--mut:#8d6a79;--ok:#6bbf8f;--bad:#d84a6a;--ln:#4b2a39;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2a1d24;--card:#38272f;--pk:#5b3445;--pk2:#e07a9b;--ink:#ffe8ef;--mut:#c9a3b2;--ln:#ffe8ef}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Mali','Noto Sans Thai',system-ui,sans-serif;font-size:15px;line-height:1.5}
+#app{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 8px}h3{font-size:15px;margin:14px 0 6px}
+.top{text-align:center;padding:6px 0 10px}.top small{color:var(--mut)}
+.tabs{display:flex;gap:8px;margin:8px 0 12px}.tabs button{flex:1}
+.steps{display:flex;justify-content:space-between;margin:6px 0 14px;font-size:12px;color:var(--mut)}
+.steps span{flex:1;text-align:center;padding:4px 0;border-bottom:3px solid var(--pk)}.steps .on{color:var(--ink);font-weight:700;border-color:var(--pk2)}
+button,.btn{font:inherit;color:var(--ink);background:var(--pk);border:2px solid var(--ln);border-radius:14px;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--pk2);outline-offset:2px}
+.pri{background:var(--pk2);font-weight:700}.blk{display:block;width:100%;margin-top:10px}
+button:disabled{opacity:.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tk{position:relative;background:var(--card);border:2px solid var(--ln);border-radius:18px;padding:10px;margin-bottom:12px}
+.tk::before,.tk::after{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;background:var(--bg);border:2px solid var(--ln);border-radius:50%}
+.tk::before{left:-10px}.tk::after{right:-10px}
+.grid .tk{margin:0;display:flex;flex-direction:column}
+.grid .tk img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:2px solid var(--ln);background:var(--pk)}
+.grid .nm{font-weight:700;margin:6px 0 0;font-size:14px}.grid .pr{color:var(--mut);font-size:13px;flex:1}.grid button{margin-top:6px;padding:7px}
+.tag{display:inline-block;font-size:11px;background:var(--pk);border:1.5px solid var(--ln);border-radius:20px;padding:0 8px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ln);border-radius:12px;padding:9px}
+.opt{display:flex;gap:8px;align-items:flex-start;border:2px solid var(--ln);border-radius:12px;padding:8px;margin:6px 0;background:var(--card);cursor:pointer}
+.opt.on{background:var(--pk)}.opt input{margin-top:5px;accent-color:var(--pk2)}
+.note{background:var(--pk);border:2px dashed var(--ln);border-radius:12px;padding:8px 10px;margin:8px 0;font-size:14px}
+.up{display:block;border:2px dashed var(--ln);border-radius:12px;padding:10px;text-align:center;background:var(--card);cursor:pointer;margin:4px 0}
+.up.ok{border-style:solid;background:var(--pk)}.up input{display:none}
+.cal{border:2px solid var(--ln);border-radius:16px;padding:8px;background:var(--card)}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700}.ch button{padding:3px 12px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cg i{font-style:normal;font-size:11px;color:var(--mut)}
+.cg b{font-weight:400;padding:8px 0;border-radius:10px;cursor:pointer;border:1.5px solid transparent;font-size:14px}
+.cg b.free{background:#e6f6ec;color:#234}.cg b.past{color:var(--mut);opacity:.45;cursor:default}
+.cg b.bk{background:var(--bad);color:#fff;opacity:.55;text-decoration:line-through;cursor:not-allowed}
+.cg b.rg{background:var(--pk);border-color:var(--pk2);color:var(--ink)}.cg b.se{background:var(--pk2);border-color:var(--ln);color:#2b1220;font-weight:700}
+.lg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:6px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--mut)}.row:last-child{border:0}
+.row span:first-child{color:var(--mut)}.row span:last-child{text-align:right}.neg{color:var(--bad)}
+.tot{font-size:30px;font-weight:700;text-align:center}.qr{display:block;width:180px;margin:6px auto;border-radius:12px;border:2px solid var(--ln)}
+.qty{display:flex;align-items:center;gap:12px}.qty button{width:38px;padding:4px}
+.sm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sm img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;border:2px solid var(--ln);cursor:pointer}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;z-index:9;display:none;max-width:90%}
+#lb{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:10}#lb img{max-width:94%;max-height:90%;border-radius:12px}
+.hide{display:none}.c{text-align:center}.mut{color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast"></div><div id="lb" onclick="this.style.display='none'"><img alt=""></div>
+<script>
+/* ================= CONFIG (แก้ตรงนี้) ================= */
+const USE_DEMO_MODE = false;                 // false = ใช้ Firebase + Supabase จริง
+const LINE_URL = "", IG_URL = "", TIKTOK_URL = "", STORE_MAP_URL = "";
+const DEPOSIT = 200;
+const QR_IMG = "";                          // URL รูป QR รับเงิน (ว่าง = placeholder)
+const PRODUCT_IMG = { ixy30s:"", ixy31s:"", ixy930:"", m10:"", ixy210:"", mini13:"", film:"", print:"" };
+const SAMPLE_PHOTOS = { ixy30s:[], ixy31s:[], ixy930:[], m10:[], ixy210:[], mini13:[] }; // ใส่ URL รูปตัวอย่างเป็น array
+const FIREBASE_CONFIG = { apiKey: "AIzaSyDJmPK_9lez2IY7rSHz0uHxj97vM5McXQg",
+  authDomain: "srylk-camera.firebaseapp.com",
+  projectId: "srylk-camera",
+  storageBucket: "srylk-camera.firebasestorage.app",
+  messagingSenderId: "339566222257",
+  appId: "1:339566222257:web:bc1c7808c513fe511c7b90", };
+const SUPABASE_CONFIG = { url: "https://qdxhadubnykuzanhvhlm.supabase.co", anonKey: "sb_publishable_ANlUJreXPYC4D1IT5NC7cg_ecF6OlIU", bucket: "rental-docs" };
+   // bucket ต้องตั้งเป็น private
+/* ===================================================== */
+
+const T=(a,b,c,d,e,f)=>({p:[a,b,c,d],p4:e,x:f});
+const CAMS=[
+ {id:'ixy30s',n:'Canon IXY 30S',...T(320,520,720,1080,900,180)},
+ {id:'ixy31s',n:'Canon IXY 31S',...T(320,520,720,1080,900,180)},
+ {id:'ixy930',n:'Canon IXY 930IS',...T(320,520,720,1080,900,180)},
+ {id:'m10',n:'Canon EOS M10',...T(320,520,720,1080,900,180)},
+ {id:'ixy210',n:'Canon IXY 210 WiFi',...T(220,360,510,710,610,140)},
+ {id:'mini13',n:'Instax Mini 13',...T(150,280,400,650,520,120)}];
+const FILM=400, PRINTS=[{k:1,p:50},{k:3,p:120},{k:10,p:400}];
+const PROMOS=[{id:'none',t:'ไม่ใช้โปรโมชั่น'},{id:'stu',t:'ส่วนลดนักเรียน 10%',proof:'รูปบัตรนักเรียน',pc:.1},{id:'uni',t:'ส่วนลดนักศึกษา 10%',proof:'รูปบัตรนักศึกษา',pc:.1},{id:'bd',t:'เช่าในเดือนเกิด ลด 20 บาท',proof:'หลักฐานวันเกิด/บัตร ปชช.',a:20},{id:'rv',t:'ส่งรูปรีวิวให้ร้าน ลด 10 บาท',proof:'หลักฐานการรีวิว',a:10},{id:'l10',t:'เช่าครบ 10 ครั้ง ลด 100 บาท',proof:'หลักฐานประวัติการเช่า/แชต',a:100}];
+const FINES={ixy30s:13000,ixy31s:10000,ixy930:10000,m10:9000,ixy210:8000,mini13:2690};
+const TIMES=[];for(let h=9;h<=20;h++){TIMES.push(h+':00');if(h<20)TIMES.push(h+':30')}
+
+const $=s=>document.querySelector(s);
+let L='th';try{L=localStorage.getItem('srylk_l')||'th'}catch(e){}
+const setL=()=>{L=L=='th'?'en':'th';try{localStorage.setItem('srylk_l',L)}catch(e){}document.documentElement.lang=L;render()};
+const EN=Object.entries({'เช่ากล้อง · ฟิล์ม · ปริ้นท์รูป':'Camera rental · Film · Photo printing','จองกล้อง':'Book','การจองของฉัน':'My bookings','① เลือกสินค้า':'① Choose','② วัน/แพ็กเกจ':'② Dates / pack','③ ข้อมูล/ชำระ':'③ Details / pay','④ ยืนยัน':'④ Confirm','เลือกกล้อง/สินค้า':'Choose a camera / product','กล้องเช่ามีค่ามัดจำ':'Camera rentals need a deposit of','(คืนเมื่อคืนกล้อง)':'(refunded on return)','ค่ามัดจำ':'Deposit','เช่ากล้อง':'Rent','สั่งซื้อ':'Buy','สั่งบริการ':'Order','ฟิล์มโพลารอยด์ Instax Mini (10 ใบ)':'Instax Mini film (10 sheets)','กล่องละ':'Per box:','บริการปริ้นท์รูปโพลารอยด์':'Polaroid photo printing','ติดต่อร้าน':'Contact us','เปิดแผนที่หน้าร้าน (Google Maps)':'Open store map (Google Maps)','ทักแชตสอบถามโลเคชันหน้าร้าน':'Message us to ask for the store location','ดูแผนที่หน้าร้าน':'View store map','ซื้อขาด ไม่มีค่ามัดจำ ไม่ต้องเลือกวัน':'One-time purchase, no deposit, no dates needed','เลือกวันรับกล้อง แล้วเลือกวันคืนกล้อง (นับ 24 ชม. = 1 วัน เช่น รับ 09:00 วันที่ 27 คืน 09:00 วันที่ 29 = 2 วัน)':'Pick your pickup date, then your return date (24 hours = 1 day, e.g. pickup 27th 09:00, return 29th 09:00 = 2 days)','จิ้มเลือกวันรับ':'Tap pickup date','จิ้มเลือกวันคืน':'Tap return date','ล้างวันที่':'Clear dates','เวลานัดรับ':'Pickup time','เพิ่มฟิล์ม/ปริ้นท์รูป':'Add film / photo prints','ฟิล์ม Instax Mini':'Instax Mini film','/กล่อง)':'/box)','บริการปริ้นท์รูป':'Photo printing service','ไม่เอา':'None','จำนวนกล่อง':'Number of boxes','สรุปยอดเบื้องต้น':'Estimated total','ตัวอย่างภาพจากกล้องรุ่นนี้':'Sample photos from this camera','‹ กลับ':'‹ Back','ไปต่อ: ข้อมูลผู้เช่า':'Next: renter details','ค่าเช่า':'Rental','ยอดสุทธิ':'Net total','ยอดรวมสุทธิ':'Net total','🟩 ว่าง':'🟩 Available','🟥 ถูกจองแล้ว':'🟥 Booked','🌸 ช่วงที่เลือก':'🌸 Selected','⬜ ผ่านมาแล้ว':'⬜ Past','ข้อมูลผู้เช่า & วิธีรับของ':'Renter details & pickup','ชื่อ-นามสกุล':'Full name','เบอร์โทร':'Phone','วิธีรับกล้อง/สินค้า':'How to receive your order','นัดรับ (จุดนัดพบ)':'Meet-up pickup','หากวันไหนแม่ค้าไม่สะดวกนัดรับ ลูกค้าต้องมารับที่หน้าร้านแทนนะคะ':'If the seller is unavailable to meet on your day, you will need to pick up at the store instead.','จุดนัดพบที่ต้องการ':'Preferred meeting point','รับที่หน้าร้าน':'Pick up at store','ร้าน srylk_camera — กดปุ่มด้านล่างเพื่อนำทางมาร้าน':'srylk_camera store — tap the button below to navigate','ส่งไรเดอร์':'Rider delivery','ลูกค้าเป็นผู้ชำระค่าส่งไรเดอร์ปลายทางเอง':'The customer pays the rider fee on delivery','ที่อยู่จัดส่งปัจจุบัน':'Current delivery address','เอกสารยืนยันตัวตน':'ID verification','ขีดคร่อมสำเนาบัตรว่า':'Write across the ID copy:','สำเนาถูกต้อง ใช้ในการเช่ากล้องร้าน srylk_camera เท่านั้น':'Certified true copy, for srylk_camera rental only','สำเนาบัตรประชาชน (บัตร 10 ปี) หรือบัตรสีชมพู':'Copy of Thai ID card (10-year card) or pink card (non-Thai ID card)','แคปหน้าจอโปรไฟล์ Instagram (เห็นชื่อบัญชีชัดเจน)':'Screenshot of your Instagram profile (username clearly visible)','แคปหน้าจอโปรไฟล์ Facebook (เห็นชื่อบัญชีชัดเจน)':'Screenshot of your Facebook profile (username clearly visible)','📎 แตะเพื่อแนบรูป':'📎 Tap to attach a photo','โปรโมชั่นส่วนลด (เลือกได้ 1 รายการ)':'Promotions (choose 1)','ลดเฉพาะยอดค่าเช่ากล้อง':'Discount applies to camera rental only','ไม่ใช้โปรโมชั่น':'No promotion','ส่วนลดนักเรียน 10%':'Student discount 10%','ส่วนลดนักศึกษา 10%':'University student discount 10%','เช่าในเดือนเกิด ลด 20 บาท':'Birthday month: ฿20 off','ส่งรูปรีวิวให้ร้าน ลด 10 บาท':'Send a review photo: ฿10 off','เช่าครบ 10 ครั้ง ลด 100 บาท':'10th rental: ฿100 off','รูปบัตรนักเรียน':'student ID photo','รูปบัตรนักศึกษา':'university ID photo','หลักฐานวันเกิด/บัตร ปชช.':'birthday proof / ID card','หลักฐานการรีวิว':'review proof','หลักฐานประวัติการเช่า/แชต':'rental history / chat proof','แนบหลักฐาน: ':'Attach: ','(บังคับ)':'(required)','แนบสลิปโอนเงิน (หลักฐานการชำระเงิน)':'Attach transfer slip (proof of payment)','ชำระเงิน':'Payment','QR Code รับเงิน':'Payment QR code','ยอดโอนสุทธิ':'Total to transfer','ไปต่อ: สรุปและยืนยันตั๋ว':'Next: review & confirm ticket','กรุณาเลือกวันรับและวันคืนกล้อง':'Please select pickup and return dates','กรุณาเลือกจำนวน/แพ็กเกจ':'Please choose quantity / package','กรุณากรอกชื่อ-นามสกุล':'Please enter your name','กรุณากรอกเบอร์โทรให้ถูกต้อง':'Please enter a valid phone number','กรุณากรอกที่อยู่จัดส่ง':'Please enter a delivery address','กรุณาแนบเอกสารยืนยันตัวตนให้ครบ':'Please attach all ID documents','กรุณาแนบหลักฐานโปรโมชั่น':'Please attach the promotion proof','กรุณาแนบสลิปโอนเงิน':'Please attach the transfer slip','วันนี้ถูกจองแล้ว':'This date is already booked','มีวันที่ถูกจองคั่นอยู่ เลือกคร่อมวันไม่ได้':'A booked date lies in between; you cannot book across it','โหลดวันว่างไม่สำเร็จ':'Could not load availability','บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง':'Could not save. Please try again','มีวันที่ถูกจองไปแล้ว กรุณาเลือกวันใหม่':'Some dates were just booked. Please choose new dates','ค้นหาไม่สำเร็จ':'Search failed','ยกเลิกแล้ว วันในปฏิทินกลับมาว่าง':'Cancelled. The dates are available again','ยกเลิกไม่สำเร็จ':'Could not cancel','ยืนยันยกเลิกการจองนี้?':'Cancel this booking?','สรุปการจอง':'Booking summary','ยืนยันตั๋วสำเร็จ':'Ticket confirmed!','ยืนยันตั๋ว':'Confirm ticket','วันเช่า':'Rental dates','เวลารับกล้อง':'Pickup time','ผู้เช่า':'Renter','วิธีรับของ':'Pickup method','นัดรับ: ':'Meet-up: ','ตกลงทางแชต':'to be arranged via chat','หากแม่ค้าไม่สะดวก ต้องมารับที่หน้าร้าน':'If the seller is unavailable, pick up at the store','ทักแชตสอบถามโลเคชัน':'message us for the location','ส่งไรเดอร์: ':'Rider delivery: ','ลูกค้าชำระค่าส่งปลายทางเอง':'Customer pays the rider fee on delivery','ฟิล์ม/ปริ้นท์':'Film / prints','รหัสการจอง':'Booking ID','แคปหน้าจอนี้เก็บไว้ได้เลยนะคะ':'Please screenshot this ticket and keep it.','กลับหน้าแรก':'Back to home','ค้นหาด้วยเบอร์โทร':'Search by phone number','เบอร์โทรที่ใช้จอง':'Phone used to book','ค้นหา':'Search','ไม่พบการจองจากเบอร์นี้':'No bookings found for this number','จองแล้ว':'Booked','ยกเลิกการจอง':'Cancel booking','ยกเลิกแล้ว':'Cancelled','คืนกล้องตามเวลาเดียวกับที่รับ (ช้าได้ไม่เกิน 1 ชั่วโมง) เกินกำหนดปรับชั่วโมงละ ฿50':'Return the camera at the same time you picked it up. Up to 1 hour late is allowed; after that, a fee of ฿50 per hour applies.','คืนตามเวลารับ ช้าได้ไม่เกิน 1 ชม. เกินปรับชั่วโมงละ ฿50':'Return at pickup time. Up to 1 hour late is free; then ฿50 per hour.','เวลาคืนกล้อง':'Return time','เงื่อนไขการคืน':'Late policy','วิธีคืนกล้อง':'Return method','นัดคืน (จุดนัดพบ)':'Meet-up return','จุดนัดคืนที่ต้องการ':'Preferred return meeting point','ระบุจุดนัดคืนที่ต้องการ ทางร้านจะยืนยันทางแชต':'Tell us where you would like to return it; we will confirm via chat','คืนที่หน้าร้าน':'Return at store','ส่งคืนด้วยไรเดอร์':'Return by rider','ลูกค้าเป็นผู้ชำระค่าส่งไรเดอร์เอง':'The customer pays the rider fee','และต้องส่งถึงร้านภายในเวลาคืน (ช้าเกิน 1 ชม. คิดค่าปรับ)':'and it must reach the store by the return time (late fee applies after 1 hour)','นัดคืน: ':'Meet-up return: ','ลูกค้าชำระค่าส่งเอง':'Customer pays the delivery fee','กฎและเงื่อนไขการเช่ากล้องร้าน srylk_camera':'srylk_camera rental rules & conditions','ค่าปรับกรณีเสียหาย / สูญหาย':'Fines for damage / loss','เครื่องพัง / ชำรุด / หาย / ทรายเข้า / ตกน้ำ / ทำตก / กระแทก / แตกหัก ปรับเต็มจำนวนตามรุ่นกล้อง':'Broken / damaged / lost / sand ingress / water damage / dropped / impact / cracked: full fine by camera model','รุ่นที่คุณจอง:':'Your model:','ที่ดึงรูปจากเมม (Card Reader) หาย/พัง':'Card reader lost / broken:','แท่นชาร์จแบต หาย/พัง':'Battery charger lost / broken:','เมมโมรี่การ์ด หาย/พัง':'Memory card lost / broken:','คำเตือนและอุปกรณ์ที่ไปกับกล้อง':'Warnings & included accessories','❗️ เนื่องจากกล้องเป็นกล้องหลายปีแล้ว ง่ายต่อการชำรุด กรุณาใช้อย่างระมัดระวัง':'❗️ These cameras are several years old and easy to damage. Please handle with care.','❗️ แบตใส่ให้ตรงฝั่งทุกครั้ง / เมมใส่ให้ตรงฝั่งทุกครั้ง':'❗️ Always insert the battery and memory card the right way round.','อุปกรณ์เพิ่มเติมที่ไปกับตัวกล้อง: เมม 4GB + ที่ดึงรูปจากเมมเข้าโทรศัพท์ (สายแบบ Lightning และ Type-C) + แท่นชาร์จ':'Included accessories: 4GB memory card + card reader for your phone (Lightning and Type-C cables) + charging dock','นำกล้องมาคืนก่อนเวลา ไม่คืนเงินทุกกรณี':'Returning the camera early is not refunded under any circumstances.','ช่วยกันดูแลน้องอย่างทะนุถนอมหน่อยนะคะ แม่ค้าไม่อยากปรับเงินใดๆ ทั้งสิ้นค่ะ 🥺':'Please take good care of the camera. The seller does not want to fine anyone at all 🥺','ฉันได้อ่านและยอมรับกฎกติกา รวมถึงเงื่อนไขค่าปรับทุกข้อเรียบร้อยแล้ว':'I have read and accept all rules, including every fine condition.','กรุณากดยอมรับกฎและเงื่อนไขก่อน':'Please accept the rules and conditions first','รอยืนยัน':'Pending','ยืนยันคิวแล้ว':'Confirmed','คืนกล้องแล้ว':'Returned','รายการ':'Item'}).sort((a,b)=>b[0].length-a[0].length);
+const dd=(m,n)=>n+(n==1?' day':' days'),ph_=(m,n)=>n+(n==1?' photo':' photos'),bx=(m,n)=>n+(n==1?' box':' boxes');
+const RX=[[/ฟิล์ม (\d+) กล่อง/g,(m,n)=>'Film: '+bx(m,n)],[/ปริ้นท์ (\d+) รูป/g,(m,n)=>'Print: '+ph_(m,n)],[/(\d+) รูป/g,ph_],[/เริ่ม (฿[\d,]+)\/วัน/g,'From $1/day'],[/(\d+) วัน/g,dd],[/รับ (\d)/g,'Pickup $1'],[/คืน (\d)/g,'Return $1'],[/(\d+:\d+) น\./g,'$1'],[/ฟิล์ม /g,'Film '],[/ปรับ (฿)/g,'fine $1']];
+const tx=s=>{if(L!='en')return s;EN.forEach(([a,b])=>s=s.split(a).join(b));RX.forEach(([a,b])=>s=s.replace(a,b));return s};
+const esc=s=>String(s??'').replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
+const baht=n=>'฿'+Number(n).toLocaleString('en-US');
+const ph=(t,c='#ffb8cb')=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="${c}"/><text x="200" y="190" font-size="64" text-anchor="middle">📷</text><text x="200" y="250" font-size="24" text-anchor="middle" fill="#4b2a39" font-family="sans-serif">${esc(t)}</text></svg>`);
+const img=(id,t)=>PRODUCT_IMG[id]||ph(t);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const P=s=>new Date(s+'T00:00:00');
+const addD=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return iso(d)};
+const nDays=(a,b)=>Math.max(1,Math.round((P(b)-P(a))/864e5));     // 24 ชม. = 1 วัน (รับ 27 คืน 29 เวลาเดิม = 2 วัน, รับ-คืนวันเดียวกัน = 1 วัน)
+const fmtD=s=>P(s).toLocaleDateString(L=='en'?'en-GB':'th-TH',{day:'numeric',month:'short',year:'2-digit'});
+const TODAY=iso(new Date());
+const price=(c,d)=>d<=3?c.p[d-1]:d==4?c.p4:d==5?c.p[3]:c.p[3]+(d-5)*c.x;
+const toast=m=>{const t=$('#toast');t.textContent=tx(m);t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
+const zoom=u=>{$('#lb img').src=u;$('#lb').style.display='flex'};
+const link=(u,t)=>u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`:'';
+const mapBtn=()=>STORE_MAP_URL?link(STORE_MAP_URL,'📍 เปิดแผนที่หน้าร้าน (Google Maps)'):'<div class="note">ทักแชตสอบถามโลเคชันหน้าร้าน</div>';
+
+/* ================= DATA LAYER ================= */
+let FB=null,SB=null,mem;
+try{mem=JSON.parse(localStorage.getItem('srylk')||'null')}catch(e){}
+if(!mem){mem={b:[]};}
+const memSave=()=>{try{localStorage.setItem('srylk',JSON.stringify(mem))}catch(e){}};
+const isLive=s=>s==='pending'||s==='confirmed'||s==='active';
+const ST={pending:'รอยืนยัน',active:'รอยืนยัน',confirmed:'ยืนยันคิวแล้ว',returned:'คืนกล้องแล้ว',cancelled:'ยกเลิกแล้ว'};
+const loadScript=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
+async function initReal(){
+  if(FB)return;
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-app-compat.min.js');
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-firestore-compat.min.js');
+  await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js');
+  firebase.initializeApp(FIREBASE_CONFIG);FB=firebase.firestore();
+  SB=supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.anonKey);
+}
+const DB={
+ async booked(cam){
+  if(USE_DEMO_MODE){const s=new Set([addD(TODAY,3),addD(TODAY,4),addD(TODAY,10)]);mem.b.filter(b=>b.cam===cam&&isLive(b.status)).forEach(b=>b.dates.forEach(d=>s.add(d)));return [...s]}
+  await initReal();const q=await FB.collection('availability').where('cam','==',cam).get();return q.docs.map(d=>d.data().date)},
+ async save(b){
+  if(USE_DEMO_MODE){mem.b.push(b);memSave();return}
+  await initReal();
+  const taken=await DB.booked(b.cam);if(b.dates.some(d=>taken.includes(d)))throw new Error('มีวันที่ถูกจองไปแล้ว กรุณาเลือกวันใหม่');
+  const bt=FB.batch();bt.set(FB.collection('bookings').doc(b.id),b);
+  if(b.cam)b.dates.forEach(d=>bt.set(FB.collection('availability').doc(b.cam+'_'+d),{cam:b.cam,date:d,bookingId:b.id}));bt.set(FB.collection('lookup').doc(b.phone),{items:firebase.firestore.FieldValue.arrayUnion({id:b.id,phone:b.phone,cam:b.cam,camName:b.camName,start:b.start,end:b.end,dates:b.dates,net:b.net,status:b.status,created:b.created})},{merge:true});
+  await bt.commit()},
+ async byPhone(ph){
+  if(USE_DEMO_MODE)return mem.b.filter(b=>b.phone===ph);
+  await initReal();const d=await FB.collection('lookup').doc(ph).get();return d.exists?d.data().items:[]},
+ async cancel(b){
+  if(USE_DEMO_MODE){const x=mem.b.find(y=>y.id===b.id);if(x)x.status='cancelled';memSave();return}
+  await initReal();const bt=FB.batch();bt.update(FB.collection('bookings').doc(b.id),{status:'cancelled'});const lr=FB.collection('lookup').doc(b.phone),ld=await lr.get();if(ld.exists)bt.set(lr,{items:ld.data().items.map(i=>i.id===b.id?{...i,status:'cancelled'}:i)});
+  if(b.cam)b.dates.forEach(d=>bt.delete(FB.collection('availability').doc(b.cam+'_'+d)));await bt.commit()},
+ async upload(id,key,file){
+  if(USE_DEMO_MODE||!file)return file?file.name:'';
+  await initReal();const blob=await shrink(file);const path=id+'/'+key+'.jpg';
+  const r=await SB.storage.from(SUPABASE_CONFIG.bucket).upload(path,blob,{contentType:'image/jpeg',upsert:false});
+  if(r.error)throw r.error;return path}
+};
+function shrink(file,max=1280){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error('resize')),'image/jpeg',.8)};i.onerror=rej;i.src=URL.createObjectURL(file)})}
+
+/* ================= STATE ================= */
+let S;
+const fresh=()=>({tab:'book',step:1,mode:'cam',cam:null,start:null,end:null,time:'10:00',film:0,pr:-1,av:[],vm:{y:new Date().getFullYear(),m:new Date().getMonth()},
+  f:{name:'',phone:'',dl:'meet',rd:'shop',rplace:'',place:'',addr:'',promo:'none'},files:{},done:null,my:null,busy:false,rules:false,rerr:false});
+S=fresh();
+const cam=()=>CAMS.find(c=>c.id===S.cam);
+function calc(){
+  const isC=S.mode==='cam',d=isC&&S.start&&S.end?nDays(S.start,S.end):0;
+  const rent=isC&&d?price(cam(),d):0,dep=isC?DEPOSIT:0;
+  const film=S.film*FILM,pr=S.pr>=0?PRINTS[S.pr].p:0;
+  const pm=PROMOS.find(p=>p.id===S.f.promo);let disc=0;
+  if(isC&&pm&&pm.id!=='none')disc=Math.min(rent,pm.pc?Math.round(rent*pm.pc):pm.a);
+  return{d,rent,dep,film,pr,disc,net:rent+dep+film+pr-disc,pm}
+}
+const go=n=>{S.step=n;render();scrollTo(0,0)};
+
+/* ================= VIEWS ================= */
+function render(){
+  const a=$('#app');
+  let h=`<div class="top"><h1>📷 srylk_camera</h1><small>เช่ากล้อง · ฟิล์ม · ปริ้นท์รูป</small></div>
+  <div class="tabs"><button class="${S.tab=='book'?'pri':''}" onclick="S.tab='book';render()">จองกล้อง</button><button class="${S.tab=='my'?'pri':''}" onclick="S.tab='my';render()">การจองของฉัน</button><button onclick="setL()" style="flex:0 0 auto" aria-label="Language">🌐 ${L=='th'?'EN':'ไทย'}</button></div>`;
+  if(S.tab=='my')h+=vMy();
+  else if(S.done)h+=vDone();
+  else{
+    h+='<div class="steps">'+['① เลือกสินค้า','② วัน/แพ็กเกจ','③ ข้อมูล/ชำระ','④ ยืนยัน'].map((t,i)=>`<span class="${S.step==i+1?'on':''}">${t}</span>`).join('')+'</div>';
+    h+=[vHome,vPick,vInfo,vSum][S.step-1]();
+  }
+  a.innerHTML=tx(h);
+}
+function vHome(){
+  const cards=CAMS.map(c=>`<div class="tk"><img src="${esc(img(c.id,c.n))}" alt="${esc(c.n)}"><div class="nm">${esc(c.n)}</div><div class="pr">เริ่ม ${baht(c.p[0])}/วัน</div><button class="pri" onclick="pickCam('${c.id}')">เช่ากล้อง</button></div>`).join('')+
+  `<div class="tk"><img src="${esc(img('film','ฟิล์ม Instax'))}" alt="ฟิล์ม"><div class="nm">ฟิล์มโพลารอยด์ Instax Mini (10 ใบ)</div><div class="pr">กล่องละ ${baht(FILM)}</div><button class="pri" onclick="pickItem('film')">สั่งซื้อ</button></div>
+   <div class="tk"><img src="${esc(img('print','ปริ้นท์รูป'))}" alt="ปริ้นท์"><div class="nm">บริการปริ้นท์รูปโพลารอยด์</div><div class="pr">1 รูป ฿50 / 3 รูป ฿120 / 10 รูป ฿400</div><button class="pri" onclick="pickItem('print')">สั่งบริการ</button></div>`;
+  return `<h2>เลือกกล้อง/สินค้า</h2><p class="mut">กล้องเช่ามีค่ามัดจำ ${baht(DEPOSIT)} (คืนเมื่อคืนกล้อง)</p><div class="grid">${cards}</div>
+  <div class="tk" style="margin-top:14px"><h2>ติดต่อร้าน</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">${link(LINE_URL,'LINE')}${link(IG_URL,'Instagram')}${link(TIKTOK_URL,'TikTok')}</div>${mapBtn()}</div>`;
+}
+async function pickCam(id){S=Object.assign(fresh(),{cam:id,step:2});render();scrollTo(0,0);try{S.av=await DB.booked(id)}catch(e){toast('โหลดวันว่างไม่สำเร็จ')}render()}
+function pickItem(m){S=Object.assign(fresh(),{mode:m,step:2,film:m=='film'?1:0,pr:m=='print'?0:-1});render();scrollTo(0,0)}
+
+function calHTML(){
+  const{y,m}=S.vm,f=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
+  let g=(L=='en'?['Su','Mo','Tu','We','Th','Fr','Sa']:['อา','จ','อ','พ','พฤ','ศ','ส']).map(x=>`<i>${x}</i>`).join('')+'<i></i>'.repeat(f).replace(/<i><\/i>/g,'<span></span>');
+  for(let d=1;d<=dim;d++){const s=iso(new Date(y,m,d));let c='free';
+    if(s<TODAY)c='past';else if(S.av.includes(s))c='bk';
+    if(S.start&&s==S.start||S.end&&s==S.end)c='se';else if(S.start&&S.end&&s>S.start&&s<S.end)c='rg';
+    g+=`<b class="${c}" onclick="pick('${s}')">${d}</b>`}
+  const mn=new Date(y,m,1).toLocaleDateString(L=='en'?'en-GB':'th-TH',{month:'long',year:'numeric'});
+  return `<div class="cal"><div class="ch"><button onclick="nav(-1)">‹</button>${mn}<button onclick="nav(1)">›</button></div><div class="cg">${g}</div>
+  <div class="lg"><span>🟩 ว่าง</span><span>🟥 ถูกจองแล้ว</span><span>🌸 ช่วงที่เลือก</span><span>⬜ ผ่านมาแล้ว</span></div></div>`;
+}
+const nav=n=>{S.vm.m+=n;if(S.vm.m<0){S.vm.m=11;S.vm.y--}if(S.vm.m>11){S.vm.m=0;S.vm.y++}render()};
+function pick(s){
+  if(s<TODAY)return;
+  if(!S.start||S.end||s<S.start){if(S.av.includes(s))return toast('วันนี้ถูกจองแล้ว');S.start=s;S.end=null}
+  else{for(let d=S.start;d<s;d=addD(d,1))if(S.av.includes(d)){toast('มีวันที่ถูกจองคั่นอยู่ เลือกคร่อมวันไม่ได้');return}S.end=s}
+  render()}
+const clr=()=>{S.start=S.end=null;render()};
+
+function summ(){
+  const c=calc(),r=[];
+  if(S.mode=='cam'){r.push(['ค่าเช่า'+(c.d?` (${c.d} วัน)`:''),c.d?baht(c.rent):'-'],['ค่ามัดจำ (คืนเมื่อคืนกล้อง)',baht(c.dep)])}
+  if(c.film)r.push([`ฟิล์ม ${S.film} กล่อง`,baht(c.film)]);
+  if(c.pr)r.push([`ปริ้นท์ ${PRINTS[S.pr].k} รูป`,baht(c.pr)]);
+  if(c.disc)r.push([c.pm.t,`<span class="neg">-${baht(c.disc)}</span>`]);
+  return `<div class="tk">${r.map(x=>`<div class="row"><span>${x[0]}</span><span>${x[1]}</span></div>`).join('')}<div class="row"><b>ยอดสุทธิ</b><b>${baht(c.net)}</b></div></div>`;
+}
+function addons(){
+  return `<h3>เพิ่มฟิล์ม/ปริ้นท์รูป</h3><div class="tk"><b>ฟิล์ม Instax Mini (${baht(FILM)}/กล่อง)</b><div class="qty"><button onclick="S.film=Math.max(0,S.film-1);render()">−</button><b>${S.film}</b><button onclick="S.film++;render()">+</button></div></div>
+  <div class="tk"><b>บริการปริ้นท์รูป</b>${[{k:0,p:0},...PRINTS].map((p,i)=>`<label class="opt ${S.pr==i-1?'on':''}" style="font-weight:400"><input type="radio" name="pr" ${S.pr==i-1?'checked':''} onchange="S.pr=${i-1};render()">${p.k?`${p.k} รูป ${baht(p.p)}`:'ไม่เอา'}</label>`).join('')}</div>`;
+}
+function vPick(){
+  let h='';const isC=S.mode=='cam';
+  if(isC){
+    const c=cam();
+    h+=`<h2>${esc(c.n)}</h2><p class="mut">เลือกวันรับกล้อง แล้วเลือกวันคืนกล้อง (นับ 24 ชม. = 1 วัน เช่น รับ 09:00 วันที่ 27 คืน 09:00 วันที่ 29 = 2 วัน)</p>${calHTML()}
+    <div class="c" style="margin:8px 0">${S.start?'รับ '+fmtD(S.start):'จิ้มเลือกวันรับ'} → ${S.end?'คืน '+fmtD(S.end):'จิ้มเลือกวันคืน'}${S.start&&S.end?` · <b>${nDays(S.start,S.end)} วัน</b>`:''} <button onclick="clr()" style="padding:2px 10px">ล้างวันที่</button></div>
+    <label>เวลานัดรับ</label><select onchange="S.time=this.value">${TIMES.map(t=>`<option ${t==S.time?'selected':''}>${t}</option>`).join('')}</select><div class="note">คืนกล้องตามเวลาเดียวกับที่รับ (ช้าได้ไม่เกิน 1 ชั่วโมง) เกินกำหนดปรับชั่วโมงละ ฿50</div>${addons()}`;
+  }else h+=`<h2>${S.mode=='film'?'ฟิล์มโพลารอยด์ Instax Mini (10 ใบ)':'บริการปริ้นท์รูปโพลารอยด์'}</h2><p class="mut">ซื้อขาด ไม่มีค่ามัดจำ ไม่ต้องเลือกวัน</p>`+
+    (S.mode=='film'?`<div class="tk"><b>จำนวนกล่อง (${baht(FILM)}/กล่อง)</b><div class="qty"><button onclick="S.film=Math.max(1,S.film-1);render()">−</button><b>${S.film}</b><button onclick="S.film++;render()">+</button></div></div>`:
+    `<div class="tk">${PRINTS.map((p,i)=>`<label class="opt ${S.pr==i?'on':''}" style="font-weight:400"><input type="radio" name="pr" ${S.pr==i?'checked':''} onchange="S.pr=${i};render()">${p.k} รูป ${baht(p.p)}</label>`).join('')}</div>`);
+  h+=`<h3>สรุปยอดเบื้องต้น</h3>${summ()}`;
+  const sp=isC?(SAMPLE_PHOTOS[S.cam]||[]):[];
+  if(sp.length)h+=`<h3>ตัวอย่างภาพจากกล้องรุ่นนี้</h3><div class="sm">${sp.map(u=>`<img src="${esc(u)}" alt="ตัวอย่างภาพ" onclick="zoom(this.src)">`).join('')}</div>`;
+  return h+`<div style="display:flex;gap:8px;margin-top:12px"><button onclick="go(1)">‹ กลับ</button><button class="pri" style="flex:1" onclick="next2()">ไปต่อ: ข้อมูลผู้เช่า</button></div>`;
+}
+function next2(){
+  if(S.mode=='cam'&&!(S.start&&S.end))return toast('กรุณาเลือกวันรับและวันคืนกล้อง');
+  if(S.mode=='film'&&S.film<1||S.mode=='print'&&S.pr<0)return toast('กรุณาเลือกจำนวน/แพ็กเกจ');
+  go(3)}
+
+function upl(key,label){const f=S.files[key];return `<label style="margin-top:6px;font-weight:400">${label}</label><label class="up ${f?'ok':''}">${f?'✅ '+esc(f.name):'📎 แตะเพื่อแนบรูป'}<input type="file" accept="image/*" onchange="setF('${key}',this.files[0])"></label>`}
+function setF(k,f){if(f){S.files[k]=f;render()}}
+function rtHTML(){const f=S.f,o=(v,t,b)=>`<label class="opt ${f.rd==v?'on':''}" style="font-weight:600;margin-bottom:0"><input type="radio" name="rd" ${f.rd==v?'checked':''} onchange="S.f.rd='${v}';render()">${t}</label>${f.rd==v?`<div style="margin:6px 0">${b}</div>`:''}`;
+  return `<h2 style="margin-top:18px">วิธีคืนกล้อง</h2>`+o('meet','นัดคืน (จุดนัดพบ)',`<div class="note">ระบุจุดนัดคืนที่ต้องการ ทางร้านจะยืนยันทางแชต</div><label>จุดนัดคืนที่ต้องการ</label><input type="text" value="${esc(f.rplace)}" oninput="S.f.rplace=this.value">`)+o('shop','คืนที่หน้าร้าน',mapBtn())+o('rider','ส่งคืนด้วยไรเดอร์',`<div class="note"><b>ลูกค้าเป็นผู้ชำระค่าส่งไรเดอร์เอง</b> และต้องส่งถึงร้านภายในเวลาคืน (ช้าเกิน 1 ชม. คิดค่าปรับ)</div>`)}
+function rdText(){const f=S.f;if(f.rd=='meet')return 'นัดคืน: '+esc(f.rplace||'ตกลงทางแชต');if(f.rd=='shop')return 'คืนที่หน้าร้าน';return 'ส่งคืนด้วยไรเดอร์<br><small>ลูกค้าชำระค่าส่งเอง</small>'}
+function vInfo(){
+  const f=S.f,isC=S.mode=='cam',c=calc();
+  const dl=(v,t,body)=>`<label class="opt ${f.dl==v?'on':''}" style="font-weight:600;margin-bottom:0"><input type="radio" name="dl" ${f.dl==v?'checked':''} onchange="S.f.dl='${v}';render()">${t}</label>${f.dl==v?`<div style="margin:6px 0">${body}</div>`:''}`;
+  let h=`<h2>ข้อมูลผู้เช่า & วิธีรับของ</h2><label>ชื่อ-นามสกุล</label><input type="text" value="${esc(f.name)}" oninput="S.f.name=this.value" autocomplete="name"><label>เบอร์โทร</label><input type="tel" value="${esc(f.phone)}" oninput="S.f.phone=this.value" autocomplete="tel">
+  <label>วิธีรับกล้อง/สินค้า</label>
+  ${dl('meet','นัดรับ (จุดนัดพบ)',`<div class="note">หากวันไหนแม่ค้าไม่สะดวกนัดรับ ลูกค้าต้องมารับที่หน้าร้านแทนนะคะ</div>${STORE_MAP_URL?link(STORE_MAP_URL,'📍 ดูแผนที่หน้าร้าน'):''}<label>จุดนัดพบที่ต้องการ</label><input type="text" value="${esc(f.place)}" oninput="S.f.place=this.value">`)}
+  ${dl('shop','รับที่หน้าร้าน',`<div class="note">ร้าน srylk_camera — กดปุ่มด้านล่างเพื่อนำทางมาร้าน</div>${mapBtn()}`)}
+  ${dl('rider','ส่งไรเดอร์',`<div class="note"><b>ลูกค้าเป็นผู้ชำระค่าส่งไรเดอร์ปลายทางเอง</b></div><label>ที่อยู่จัดส่งปัจจุบัน</label><textarea rows="3" oninput="S.f.addr=this.value">${esc(f.addr)}</textarea>`)}`;
+  if(isC){
+    h+=rtHTML()+`<h2 style="margin-top:18px">เอกสารยืนยันตัวตน</h2><div class="note">ขีดคร่อมสำเนาบัตรว่า <b>"สำเนาถูกต้อง ใช้ในการเช่ากล้องร้าน srylk_camera เท่านั้น"</b></div>
+    ${upl('id','สำเนาบัตรประชาชน (บัตร 10 ปี) หรือบัตรสีชมพู')}${upl('ig','แคปหน้าจอโปรไฟล์ Instagram (เห็นชื่อบัญชีชัดเจน)')}${upl('fb','แคปหน้าจอโปรไฟล์ Facebook (เห็นชื่อบัญชีชัดเจน)')}
+    <h2 style="margin-top:18px">โปรโมชั่นส่วนลด (เลือกได้ 1 รายการ)</h2><p class="mut">ลดเฉพาะยอดค่าเช่ากล้อง</p>
+    ${PROMOS.map(p=>`<label class="opt ${f.promo==p.id?'on':''}" style="font-weight:400"><input type="radio" name="pm" ${f.promo==p.id?'checked':''} onchange="S.f.promo='${p.id}';render()">${p.t}</label>`).join('')}
+    ${c.pm&&c.pm.proof?upl('promo','แนบหลักฐาน: '+c.pm.proof+' (บังคับ)'):''}`;
+  }
+  h+=`<h2 style="margin-top:18px">ชำระเงิน</h2><div class="tk c"><img class="qr" src="${esc(QR_IMG||ph('QR รับเงิน','#fff'))}" alt="QR Code รับเงิน"><div class="mut">ยอดโอนสุทธิ</div><div class="tot">${baht(c.net)}</div></div>${upl('slip','แนบสลิปโอนเงิน (หลักฐานการชำระเงิน)')}`;
+  return h+`<div style="display:flex;gap:8px;margin-top:12px"><button onclick="go(2)">‹ กลับ</button><button class="pri" style="flex:1" onclick="next3()">ไปต่อ: สรุปและยืนยันตั๋ว</button></div>`;
+}
+function next3(){
+  const f=S.f,c=calc(),er=m=>{toast(m);return 1};
+  if(!f.name.trim())return er('กรุณากรอกชื่อ-นามสกุล');
+  if(f.phone.replace(/\D/g,'').length<9)return er('กรุณากรอกเบอร์โทรให้ถูกต้อง');
+  if(f.dl=='rider'&&!f.addr.trim())return er('กรุณากรอกที่อยู่จัดส่ง');
+  if(S.mode=='cam'){
+    if(!S.files.id||!S.files.ig||!S.files.fb)return er('กรุณาแนบเอกสารยืนยันตัวตนให้ครบ');
+    if(c.pm&&c.pm.proof&&!S.files.promo)return er('กรุณาแนบหลักฐานโปรโมชั่น');
+  }
+  if(!S.files.slip)return er('กรุณาแนบสลิปโอนเงิน');
+  go(4)}
+
+function dlText(){
+  const f=S.f;
+  if(f.dl=='meet')return 'นัดรับ: '+esc(f.place||'ตกลงทางแชต')+'<br><small>หากแม่ค้าไม่สะดวก ต้องมารับที่หน้าร้าน</small>';
+  if(f.dl=='shop')return 'รับที่หน้าร้าน'+(STORE_MAP_URL?'':'<br><small>ทักแชตสอบถามโลเคชัน</small>');
+  return 'ส่งไรเดอร์: '+esc(f.addr)+'<br><small>ลูกค้าชำระค่าส่งปลายทางเอง</small>';
+}
+function ticket(b){
+  const r=[];
+  if(b.cam)r.push([`${esc(b.camName)} (${b.days} วัน)`,baht(b.rent)],['ค่ามัดจำ (คืนเมื่อคืนกล้อง)',baht(b.dep)]);
+  if(b.film)r.push([`ฟิล์ม ${b.film} กล่อง`,baht(b.film*FILM)]);
+  if(b.pr)r.push([`ปริ้นท์ ${b.pr} รูป`,baht(b.prPrice)]);
+  if(b.disc)r.push([esc(b.promoName),`<span class="neg">-${baht(b.disc)}</span>`]);
+  if(b.cam)r.push(['วันเช่า',`${fmtD(b.start)} → ${fmtD(b.end)}`],['เวลารับกล้อง',esc(b.time)+' น.'],['เวลาคืนกล้อง',esc(b.time)+' น.'],['เงื่อนไขการคืน','คืนตามเวลารับ ช้าได้ไม่เกิน 1 ชม. เกินปรับชั่วโมงละ ฿50'],['วิธีคืนกล้อง',b.rdHtml||'-']);
+  r.push(['ผู้เช่า',esc(b.name)],['วิธีรับของ',b.dlHtml]);
+  return `<div class="tk">${r.map(x=>`<div class="row"><span>${x[0]}</span><span>${x[1]}</span></div>`).join('')}<div class="row"><b>ยอดรวมสุทธิ</b><b style="font-size:20px">${baht(b.net)}</b></div></div>`;
+}
+function build(){
+  const c=calc(),f=S.f,isC=S.mode=='cam';
+  return{id:'B'+Math.random().toString(36).slice(2,8).toUpperCase()+Date.now().toString(36).slice(-3),status:'pending',created:Date.now(),name:f.name.trim(),phone:f.phone.replace(/\D/g,''),
+   cam:isC?S.cam:null,camName:isC?cam().n:'',start:isC?S.start:null,end:isC?S.end:null,dates:isC?Array.from({length:c.d},(_,i)=>addD(S.start,i)):[],days:c.d,time:S.time,
+   rent:c.rent,dep:c.dep,film:S.film,pr:S.pr>=0?PRINTS[S.pr].k:0,prPrice:c.pr,disc:c.disc,promoName:c.pm?c.pm.t:'',net:c.net,delivery:f.dl,place:f.place,addr:f.addr,dlHtml:dlText(),rd:f.rd,rplace:f.rplace,rdHtml:isC?rdText():'',rulesAccepted:isC?!!S.rules:false,rulesAt:isC&&S.rules?Date.now():null}
+}
+function rulesHTML(){
+  const c=cam(),bad=S.rerr&&!S.rules;
+  return `<div class="tk" id="rules"><h2>กฎและเงื่อนไขการเช่ากล้องร้าน srylk_camera</h2><b>ค่าปรับกรณีเสียหาย / สูญหาย</b>
+  <ol style="padding-left:20px;margin:6px 0"><li>เครื่องพัง / ชำรุด / หาย / ทรายเข้า / ตกน้ำ / ทำตก / กระแทก / แตกหัก ปรับเต็มจำนวนตามรุ่นกล้อง
+  <div class="note">รุ่นที่คุณจอง: ${esc(c.n)} <b style="font-size:18px">ปรับ ${baht(FINES[S.cam])}</b></div>
+  <div class="mut">${CAMS.map(x=>`${esc(x.n)}: ปรับ ${baht(FINES[x.id])}`).join('<br>')}</div></li>
+  <li>ที่ดึงรูปจากเมม (Card Reader) หาย/พัง ปรับ ฿200</li><li>แท่นชาร์จแบต หาย/พัง ปรับ ฿1,000</li><li>เมมโมรี่การ์ด หาย/พัง ปรับ ฿500</li></ol>
+  <b>คำเตือนและอุปกรณ์ที่ไปกับกล้อง</b>
+  <ul style="padding-left:18px;margin:6px 0"><li>❗️ เนื่องจากกล้องเป็นกล้องหลายปีแล้ว ง่ายต่อการชำรุด กรุณาใช้อย่างระมัดระวัง</li><li>❗️ แบตใส่ให้ตรงฝั่งทุกครั้ง / เมมใส่ให้ตรงฝั่งทุกครั้ง</li>
+  <li>อุปกรณ์เพิ่มเติมที่ไปกับตัวกล้อง: เมม 4GB + ที่ดึงรูปจากเมมเข้าโทรศัพท์ (สายแบบ Lightning และ Type-C) + แท่นชาร์จ</li><li>นำกล้องมาคืนก่อนเวลา ไม่คืนเงินทุกกรณี</li><li>ช่วยกันดูแลน้องอย่างทะนุถนอมหน่อยนะคะ แม่ค้าไม่อยากปรับเงินใดๆ ทั้งสิ้นค่ะ 🥺</li></ul>
+  <label class="opt ${S.rules?'on':''}" style="font-weight:600;${bad?'border-color:var(--bad)':''}"><input type="checkbox" ${S.rules?'checked':''} onchange="S.rules=this.checked;render()">ฉันได้อ่านและยอมรับกฎกติกา รวมถึงเงื่อนไขค่าปรับทุกข้อเรียบร้อยแล้ว</label>
+  ${bad?'<div style="color:var(--bad);font-weight:700">กรุณากดยอมรับกฎและเงื่อนไขก่อน</div>':''}</div>`}
+function vSum(){
+  return `<h2>สรุปการจอง</h2>${ticket(build())}${S.mode=='cam'?rulesHTML():''}<div style="display:flex;gap:8px"><button onclick="go(3)">‹ กลับ</button><button class="pri" style="flex:1" id="cf" onclick="confirmB()" ${S.busy?'disabled':''}>ยืนยันตั๋ว</button></div>`;
+}
+async function confirmB(){
+  if(S.busy)return;if(S.mode=='cam'&&!S.rules){S.rerr=true;render();toast('กรุณากดยอมรับกฎและเงื่อนไขก่อน');const r=$('#rules');if(r)r.scrollIntoView({block:'center'});return}S.busy=true;$('#cf').disabled=true;
+  const b=build();
+  try{
+    b.docs={};
+    for(const k of Object.keys(S.files))b.docs[k]=await DB.upload(b.id,k,S.files[k]);
+    await DB.save(b);S.done=b;
+  }catch(e){toast(e.message||'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง');if(S.mode=='cam')try{S.av=await DB.booked(S.cam)}catch(_){}}
+  S.busy=false;render();scrollTo(0,0)}
+function vDone(){
+  return `<div class="c"><div style="font-size:40px">🎟️</div><h2>ยืนยันตั๋วสำเร็จ</h2><p class="mut">รหัสการจอง ${esc(S.done.id)}<br>แคปหน้าจอนี้เก็บไว้ได้เลยนะคะ</p></div>${ticket(S.done)}${S.done.delivery!='rider'?`<div class="c">${mapBtn()}</div>`:''}<button class="blk" onclick="S=fresh();render()">กลับหน้าแรก</button>`;
+}
+
+function vMy(){
+  let h=`<h2>การจองของฉัน</h2><label>ค้นหาด้วยเบอร์โทร</label><div style="display:flex;gap:8px"><input type="tel" id="q" placeholder="เบอร์โทรที่ใช้จอง"><button class="pri" onclick="search()">ค้นหา</button></div>`;
+  if(S.my){
+    if(!S.my.length)h+='<p class="c mut">ไม่พบการจองจากเบอร์นี้</p>';
+    S.my.sort((a,b)=>b.created-a.created).forEach(b=>{
+      const can=isLive(b.status)&&(!b.start||b.start>TODAY);
+      h+=`<div class="tk" style="margin-top:12px"><div class="row"><b>${esc(b.id)}</b><span class="tag">${ST[b.status]||b.status}</span></div><div class="row"><span>รายการ</span><span>${esc(b.camName||'ฟิล์ม/ปริ้นท์')}</span></div>${b.start?`<div class="row"><span>วันเช่า</span><span>${fmtD(b.start)} → ${fmtD(b.end)}</span></div>`:''}<div class="row"><span>ยอดสุทธิ</span><span>${baht(b.net)}</span></div>${can?`<button class="blk" onclick="cancelB('${esc(b.id)}')">ยกเลิกการจอง</button>`:''}</div>`});
+  }
+  return h}
+async function search(){const p=($('#q').value||'').replace(/\D/g,'');if(p.length<9)return toast('กรุณากรอกเบอร์โทรให้ถูกต้อง');
+  try{S.my=await DB.byPhone(p)}catch(e){toast('ค้นหาไม่สำเร็จ')}render();$('#q').value=p}
+async function cancelB(id){const b=S.my.find(x=>x.id===id);if(!b||!confirm(tx('ยืนยันยกเลิกการจองนี้?')))return;
+  try{await DB.cancel(b);b.status='cancelled';toast('ยกเลิกแล้ว วันในปฏิทินกลับมาว่าง')}catch(e){toast('ยกเลิกไม่สำเร็จ')}render()}
+render();
+</script>
+</body>
+</html>
