@@ -11,18 +11,21 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5}
 #app{max-width:900px;margin:0 auto;padding:14px 14px 40px}
 h1{font-size:21px;margin:0}h2{font-size:17px;margin:14px 0 6px}
-button,.btn{font:inherit;color:var(--ink);background:var(--pk);border:2px solid var(--ln);border-radius:14px;padding:7px 13px;cursor:pointer;text-decoration:none}
-.pri{background:var(--pk2);font-weight:700}.bad{color:var(--bad)}
+button,.btn{font:inherit;color:var(--ink);background:var(--pk);border:2px solid var(--ln);border-radius:14px;padding:7px 12px;cursor:pointer;text-decoration:none}
+.pri{background:var(--pk2);font-weight:700}.bad{color:var(--bad)}.okb{background:#cdeedc;color:#14532d;font-weight:700}
 .bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.tabs button{flex:1;min-width:110px;font-size:13px;padding:7px 8px}
 input,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ln);border-radius:12px;padding:8px;width:100%}
 .tk{position:relative;background:var(--card);border:2px solid var(--ln);border-radius:18px;padding:12px;margin-bottom:12px}
 .row{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.tag{font-size:12px;border:1.5px solid var(--ln);border-radius:20px;padding:0 10px;background:var(--pk)}
-.tag.confirmed{background:#cdeedc;color:#173}.tag.returned{background:#ddd;color:#333}.tag.cancelled{background:var(--bad);color:#fff}
+.tag{font-size:12px;border:1.5px solid var(--ln);border-radius:20px;padding:1px 10px;background:var(--pk);font-weight:700}
+.tag.confirmed{background:#fef08a;color:#854d0e}.tag.shipped{background:#bae6fd;color:#075985}.tag.returned{background:#fed7aa;color:#9a3412}.tag.completed{background:#cdeedc;color:#14532d}.tag.cancelled{background:var(--bad);color:#fff}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .day{font-weight:700;margin:14px 0 6px}.today{color:var(--bad)}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g .tk{margin:0}
+.alert-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.alert-box{background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:8px;text-align:center;cursor:pointer}
+.alert-box b{display:block;font-size:20px}.alert-box span{font-size:12px;color:var(--mut)}
 .big{font-size:24px;font-weight:700}.mut{color:var(--mut);font-size:13px}
 .f{display:grid;grid-template-columns:1fr 2fr 1fr auto;gap:8px}
 @media (max-width:560px){.f{grid-template-columns:1fr 1fr}.g{grid-template-columns:1fr}}
@@ -54,10 +57,10 @@ const baht=n=>'฿'+Number(n||0).toLocaleString('en-US');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const TODAY=iso(new Date());
 const fmt=s=>new Date(s+'T00:00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'});
-const LB={pending:'รอยืนยัน',confirmed:'ยืนยันคิวแล้ว',returned:'คืนกล้องแล้ว/เสร็จสิ้น',cancelled:'ยกเลิก'};
+const LB={pending:'รอยืนยัน/เตรียมกล้อง',confirmed:'เตรียมกล้องแล้ว (รอส่ง)',shipped:'ส่งกล้องแล้ว (กำลังเช่า)',returned:'คืนกล้องแล้ว (รอคืนมัดจำ)',completed:'เสร็จสมบูรณ์ (คืนมัดจำแล้ว)',cancelled:'ยกเลิก'};
 const DOC={id:'บัตร ปชช.',line:'แคป LINE',ig:'แคป IG',fb:'แคป FB',promo:'หลักฐานโปรโมชั่น',slip:'สลิปโอนเงิน'};
 const st=b=>b.status=='active'?'pending':(b.status||'pending');
-let B=[],X=[],filmStock=10,tab='q',flt='open',mo='',user=null,err='',ready=false;
+let B=[],X=[],filmStock=10,tab='q',sub='prep',mo='',user=null,err='',ready=false;
 let auth,db,sb;
 const loadScript=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
 async function boot(){
@@ -105,7 +108,7 @@ async function setS(id,s){
   const b=B.find(x=>x.id==id);if(!b||!confirm('เปลี่ยนสถานะเป็น "'+LB[s]+'" ?'))return;
   try{
     const bt=db.batch();bt.update(db.collection('bookings').doc(id),{status:s});
-    if(b.cam&&(s=='returned'||s=='cancelled')&&b.dates)b.dates.forEach(d=>bt.delete(db.collection('availability').doc(b.cam+'_'+d)));
+    if(b.cam&&(s=='returned'||s=='completed'||s=='cancelled')&&b.dates)b.dates.forEach(d=>bt.delete(db.collection('availability').doc(b.cam+'_'+d)));
     const lr=db.collection('lookup').doc(b.phone),ld=await lr.get();
     if(ld.exists)bt.set(lr,{items:ld.data().items.map(i=>i.id==id?{...i,status:s}:i)});
     await bt.commit();b.status=s;render();
@@ -126,7 +129,17 @@ async function delX(id){if(confirm('ลบรายการรายจ่า�
 const dl=b=>b.delivery=='meet'?'นัดรับ: '+esc(b.place||'ตกลงทางแชต'):b.delivery=='shop'?'รับที่หน้าร้าน':'ไรเดอร์: '+esc(b.addr);
 const rd=b=>b.rd=='meet'?'นัดคืน: '+esc(b.rplace||'ตกลงทางแชต'):b.rd=='rider'?'ส่งคืนด้วยไรเดอร์':'คืนที่หน้าร้าน';
 function card(b){
-  const s=st(b),acts=s=='pending'?[['confirmed','✅ ยืนยันคิว'],['cancelled','ยกเลิก']]:s=='confirmed'?[['returned','📦 คืนกล้องแล้ว/เสร็จสิ้น'],['cancelled','ยกเลิก']]:[];
+  const s=st(b);
+  let acts=[];
+  if(s=='pending'){
+    acts=b.cam?[['confirmed','✅ เตรียมกล้องแล้ว'],['shipped','🚚 ส่งกล้องแล้ว'],['cancelled','ยกเลิก']]:[['completed','✅ จัดส่งเสร็จสิ้น'],['cancelled','ยกเลิก']];
+  }else if(s=='confirmed'){
+    acts=[['shipped','🚚 ส่งกล้องแล้ว'],['cancelled','ยกเลิก']];
+  }else if(s=='shipped'){
+    acts=[['returned','📥 รับคืนกล้องแล้ว'],['cancelled','ยกเลิก']];
+  }else if(s=='returned'){
+    acts=[['completed','💸 โอนคืนมัดจำแล้ว']];
+  }
   const itemTitle=b.camName||(b.film?`ฟิล์มโพลารอยด์ ${b.film} กล่อง`:`ปริ้นท์รูปโพลารอยด์ ${b.pr} ใบ`);
   return `<div class="tk"><div class="row"><b style="font-size:17px">${esc(itemTitle)}</b><span class="tag ${s}">${LB[s]}</span></div>
   <div>👤 ${esc(b.name)} · <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a> <span class="mut">#${esc(b.id)}</span></div>
@@ -134,26 +147,48 @@ function card(b){
   ${b.cam?`<div>📅 รับ ${fmt(b.start)} ${esc(b.time||'')} น. → คืน ${fmt(b.end)} ${esc(b.time||'')} น. (${b.days} วัน)</div>`:''}
   ${b.cam&&b.film?`<div>🎞️ ซื้อฟิล์มเพิ่ม: <b>${b.film} กล่อง</b></div>`:''}
   <div>📦 รับ: ${dl(b)}</div>${b.cam?`<div>↩️ คืน: ${rd(b)}</div>`:''}
-  <div>💰 ${baht(b.net)} ${b.dep?`<span class="mut">(รวมมัดจำ ${baht(b.dep)}${b.disc?' · '+esc(b.promoName):''})</span>`:''} ${b.rulesAccepted?'<span class="mut">· ยอมรับกฎแล้ว</span>':''}</div>
+  <div>💰 ${baht(b.net)} ${b.dep?`<span class="mut">(มัดจำ ${baht(b.dep)}${b.disc?' · '+esc(b.promoName):''})</span>`:''} ${b.rulesAccepted?'<span class="mut">· ยอมรับกฎแล้ว</span>':''}</div>
   <div class="btns">${Object.keys(b.docs||{}).filter(k=>b.docs[k]).map(k=>`<button onclick="showDoc('${esc(b.id)}','${k}')">🖼️ ${DOC[k]||k}</button>`).join('')}</div>
-  <div class="btns">${acts.map(a=>`<button class="${a[0]=='cancelled'?'bad':'pri'}" onclick="setS('${esc(b.id)}','${a[0]}')">${a[1]}</button>`).join('')}</div></div>`;
+  <div class="btns">${acts.map(a=>`<button class="${a[0]=='cancelled'?'bad':a[0]=='completed'?'okb':'pri'}" onclick="setS('${esc(b.id)}','${a[0]}')">${a[1]}</button>`).join('')}</div></div>`;
 }
 function viewQ(){
-  const key=b=>b.start||new Date(b.created).toISOString().slice(0,10);
-  const L=B.filter(b=>flt=='all'||['pending','confirmed'].includes(st(b))).sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:a.created-b.created);
-  let h=`<div class="tk" style="background:var(--pk)"><div class="row"><div><b>🎞️ สต็อกฟิล์มโพลารอยด์ (กล่องละ 320.-)</b><div class="mut">ลูกค้าจะเห็นจำนวนคงเหลือแบบเรียลไทม์บนหน้าเว็บ</div></div><div style="display:flex;gap:6px;align-items:center"><input type="number" id="stk" min="0" value="${filmStock}" style="width:80px;text-align:center;font-weight:700"><button class="pri" onclick="saveStock($('#stk').value)">บันทึก</button></div></div></div>
-  <select onchange="flt=this.value;render()"><option value="open" ${flt=='open'?'selected':''}>คิวที่ยังไม่เสร็จ</option><option value="all" ${flt=='all'?'selected':''}>ทั้งหมด</option></select>`,last='';
-  if(!L.length)h+='<p class="mut" style="text-align:center">ยังไม่มีรายการ</p>';
-  L.forEach(b=>{const k=key(b);if(k!=last){last=k;h+=`<div class="day ${k==TODAY?'today':''}">📅 ${fmt(k)}${k==TODAY?' (วันนี้)':''}</div>`}h+=card(b)});
+  const prepList=B.filter(b=>['pending','confirmed'].includes(st(b)));
+  const shipList=B.filter(b=>st(b)=='shipped');
+  const retList=B.filter(b=>st(b)=='returned');
+  const todaySend=prepList.filter(b=>(b.start||new Date(b.created).toISOString().slice(0,10))<=TODAY);
+  const todayRet=shipList.filter(b=>b.end&&b.end<=TODAY);
+  let L=[];
+  if(sub=='prep')L=prepList;
+  else if(sub=='ship')L=shipList;
+  else if(sub=='ret')L=retList;
+  else if(sub=='done')L=B.filter(b=>st(b)=='completed');
+  else L=B;
+  const key=b=>sub=='ship'?(b.end||b.start||''):(b.start||new Date(b.created).toISOString().slice(0,10));
+  L=[...L].sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:a.created-b.created);
+  let h=`<div class="alert-bar">
+    <div class="alert-box" onclick="sub='prep';render()" style="border-color:${todaySend.length?'var(--bad)':'var(--ln)'}"><b style="color:${todaySend.length?'var(--bad)':'inherit'}">${todaySend.length}</b><span>📦 รอส่งวันนี้/ค้างส่ง</span></div>
+    <div class="alert-box" onclick="sub='ship';render()" style="border-color:${todayRet.length?'#0284c7':'var(--ln)'}"><b>${shipList.length}</b><span>📷 กำลังเช่า (คืนวันนี้ ${todayRet.length})</span></div>
+    <div class="alert-box" onclick="sub='ret';render()" style="border-color:${retList.length?'#ea580c':'var(--ln)'}"><b style="color:${retList.length?'#ea580c':'inherit'}">${retList.length}</b><span>💸 รอคืนมัดจำ</span></div>
+  </div>
+  <div class="tk" style="background:var(--pk)"><div class="row"><div><b>🎞️ สต็อกฟิล์มโพลารอยด์ (กล่องละ 320.-)</b><div class="mut">ลูกค้าเห็นจำนวนคงเหลือแบบเรียลไทม์บนหน้าเว็บ</div></div><div style="display:flex;gap:6px;align-items:center"><input type="number" id="stk" min="0" value="${filmStock}" style="width:76px;text-align:center;font-weight:700"><button class="pri" onclick="saveStock($('#stk').value)">บันทึก</button></div></div></div>
+  <div class="tabs">
+    <button class="${sub=='prep'?'pri':''}" onclick="sub='prep';render()">1. เตรียม/รอส่ง (${prepList.length})</button>
+    <button class="${sub=='ship'?'pri':''}" onclick="sub='ship';render()">2. ส่งกล้องแล้ว (${shipList.length})</button>
+    <button class="${sub=='ret'?'pri':''}" onclick="sub='ret';render()">3. รอคืนมัดจำ (${retList.length})</button>
+    <button class="${sub=='done'?'pri':''}" onclick="sub='done';render()">4. เสร็จสมบูรณ์</button>
+    <button class="${sub=='all'?'pri':''}" onclick="sub='all';render()">ทั้งหมด</button>
+  </div>`,last='';
+  if(!L.length)h+='<p class="mut" style="text-align:center;margin:20px 0">ไม่มีรายการในหมวดนี้</p>';
+  L.forEach(b=>{const k=key(b);if(k&&k!=last){last=k;h+=`<div class="day ${k==TODAY?'today':''}">📅 ${sub=='ship'?'กำหนดคืน ':''}${fmt(k)}${k==TODAY?' (วันนี้)':''}</div>`}h+=card(b)});
   return h;
 }
 function viewS(){
   const inM=d=>!mo||String(d).startsWith(mo),mb=B.filter(b=>st(b)!='cancelled'&&inM(new Date(b.created).toISOString().slice(0,7)));
-  const rev=mb.reduce((s,b)=>s+(b.net-(b.dep||0)),0),held=B.filter(b=>['pending','confirmed'].includes(st(b))).reduce((s,b)=>s+(b.dep||0),0);
+  const rev=mb.reduce((s,b)=>s+(b.net-(b.dep||0)),0),held=B.filter(b=>['pending','confirmed','shipped','returned'].includes(st(b))).reduce((s,b)=>s+(b.dep||0),0);
   const xs=X.filter(x=>inM(x.date)).sort((a,b)=>a.date<b.date?1:-1),exp=xs.reduce((s,x)=>s+x.amount,0),pf=rev-exp;
   return `<label class="mut">เดือน (ว่าง = ทั้งหมด)</label><input type="month" value="${esc(mo)}" onchange="mo=this.value;render()">
   <div class="g" style="margin-top:12px"><div class="tk"><div class="mut">รายรับสุทธิ (ไม่รวมมัดจำ)</div><div class="big">${baht(rev)}</div></div>
-  <div class="tk"><div class="mut">มัดจำที่ถืออยู่ (รอคืนลูกค้า)</div><div class="big">${baht(held)}</div></div>
+  <div class="tk"><div class="mut">มัดจำที่ยังไม่คืนลูกค้า</div><div class="big">${baht(held)}</div></div>
   <div class="tk"><div class="mut">รายจ่ายร้าน</div><div class="big bad">${baht(exp)}</div></div>
   <div class="tk"><div class="mut">กำไรสุทธิ</div><div class="big" style="color:${pf<0?'var(--bad)':'var(--ok)'}">${baht(pf)}</div></div></div>
   <h2>เพิ่มรายจ่าย</h2><div class="f"><input type="date" id="xd" value="${TODAY}"><input id="xl" placeholder="เช่น ค่าไรเดอร์ / ซื้อฟิล์ม / ซ่อม"><input id="xa" type="number" inputmode="decimal" placeholder="บาท"><button class="pri" onclick="addX()">เพิ่ม</button></div>
@@ -163,9 +198,10 @@ function render(){
   const a=$('#app');
   if(!user){a.innerHTML=`<div class="tk" style="max-width:380px;margin:40px auto"><h1>🔐 แอดมิน srylk_camera</h1><p class="mut">เข้าสู่ระบบด้วยอีเมลเจ้าของร้าน</p><label>อีเมล</label><input id="em" type="email" autocomplete="username"><label style="display:block;margin-top:8px">รหัสผ่าน</label><input id="pw" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()">${err?`<p class="bad">${esc(err)}</p>`:''}<button class="pri" style="width:100%;margin-top:12px" onclick="login()">เข้าสู่ระบบ</button></div>`;return}
   a.innerHTML=`<div class="bar"><h1>📷 srylk_camera แอดมิน</h1><span><button onclick="load()">รีเฟรช</button> <button onclick="auth.signOut();sb.auth.signOut()">ออก</button></span></div>${err?`<p class="bad">${esc(err)}</p>`:''}
-  <div class="tabs"><button class="${tab=='q'?'pri':''}" onclick="tab='q';render()">คิวเช่า &amp; สต็อก</button><button class="${tab=='s'?'pri':''}" onclick="tab='s';render()">สรุปรายรับ-รายจ่าย</button></div>${tab=='q'?viewQ():viewS()}`;
+  <div class="tabs"><button class="${tab=='q'?'pri':''}" onclick="tab='q';render()">จัดการคิว &amp; มัดจำ</button><button class="${tab=='s'?'pri':''}" onclick="tab='s';render()">สรุปรายรับ-รายจ่าย</button></div>${tab=='q'?viewQ():viewS()}`;
 }
 render();boot();
 </script>
 </body>
 </html>
+
