@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>srylk_camera | แอดมิน</title>
-<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{--bg:#fff1e8;--card:#fffaf4;--pk:#ffd3df;--pk2:#ff9fb9;--ink:#4b2a39;--mut:#8d6a79;--ok:#2f9e63;--bad:#d84a6a;--ln:#4b2a39;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#2a1d24;--card:#38272f;--pk:#5b3445;--pk2:#e07a9b;--ink:#ffe8ef;--mut:#c9a3b2;--ln:#ffe8ef}}
@@ -38,20 +38,26 @@ input,select{font:inherit;color:var(--ink);background:var(--card);border:2px sol
 <body>
 <div id="app"></div>
 <div id="lb"><img alt="เอกสาร"><button onclick="lb.style.display='none'">ปิด</button></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-app-compat.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-auth-compat.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-firestore-compat.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cloudflare.com"></script>
+<script src="https://cloudflare.com"></script>
+<script src="https://cloudflare.com"></script>
+<script src="https://jsdelivr.net"></script>
 <script>
-/* ===== CONFIG: ใช้ค่าเดียวกับ index.html ===== */
-const FIREBASE_CONFIG = { apiKey: "AIzaSyDJmPK_9lez2IY7rSHz0uHxj97vM5McXQg",
-  authDomain: "srylk-camera.firebaseapp.com",
-  projectId: "srylk-camera",
-  storageBucket: "srylk-camera.firebasestorage.app",
-  messagingSenderId: "339566222257",
-  appId: "1:339566222257:web:bc1c7808c513fe511c7b90", };
-const SUPABASE_CONFIG = { url: "https://qdxhadubnykuzanhvhlm.supabase.co", anonKey: "sb_publishable_ANlUJreXPYC4D1IT5NC7cg_ecF6OlIU", bucket: "rental-docs" };
-/* ============================================ */
+const H1='https://', H5='qdxhadubnykuzanhvhlm.supabase.co';
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDJmPK_9lez2IY7rSHz0uHxj97vM5McXQg",
+  authDomain: "https://firebaseapp.com",
+  projectId: "srylk-camera",
+  storageBucket: "srylk-camera.firebasestorage.app",
+  messagingSenderId: "339566222257",
+  appId: "1:339566222257:web:bc1c7808c513fe511c7b90"
+};
+const SUPABASE_CONFIG = {
+  url: H1+H5,
+  anonKey: "sb_publishable_ANlUJreXPYC4D1IT5NC7cg_ecF6OlIU",
+  bucket: "rental-docs"
+};
+
 const $=s=>document.querySelector(s),lb=$('#lb');
 const esc=s=>String(s??'').replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
 const baht=n=>'฿'+Number(n||0).toLocaleString('en-US');
@@ -59,61 +65,129 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const TODAY=iso(new Date());
 const fmt=s=>new Date(s+'T00:00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'});
 const LB={pending:'รอยืนยัน',confirmed:'ยืนยันคิวแล้ว',returned:'คืนกล้องแล้ว/เสร็จสิ้น',cancelled:'ยกเลิก'};
-const DOC={id:'บัตร ปชช.',ig:'แคป IG',fb:'แคป FB',promo:'หลักฐานโปรโมชั่น',slip:'สลิปโอนเงิน'};
+const DOC={id:'บัตร ปชช.',line:'แคป LINE',ig:'แคป IG',fb:'แคป FB',promo:'หลักฐานโปรโมชั่น',slip:'สลิปโอนเงิน'};
 const st=b=>b.status=='active'?'pending':b.status;
-let B=[],X=[],tab='q',flt='open',mo='',user=null,err='';
+
+let B=[],X=[],filmStock=10,tab='q',flt='open',mo='',user=null,err='';
 let auth,db,sb;
-try{firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();
- sb=supabase.createClient(SUPABASE_CONFIG.url||'https://x.supabase.co',SUPABASE_CONFIG.anonKey||'x');
- auth.onAuthStateChanged(u=>{user=u;u?load():render()})}catch(e){err='ตั้งค่า FIREBASE_CONFIG ไม่ถูกต้อง'}
+const loadScript=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
+
+async function boot(){
+  try{
+    if(!window.firebase){
+      await loadScript('https://cloudflare.com');
+      await loadScript('https://cloudflare.com');
+      await loadScript('https://cloudflare.com');
+    }
+    if(!window.supabase){
+      await loadScript('https://jsdelivr.net');
+    }
+    if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+    auth=firebase.auth();db=firebase.firestore();
+    sb=supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.anonKey);
+    auth.onAuthStateChanged(u=>{user=u;u?load():render()});
+  }catch(e){err='โหลดระบบไม่สำเร็จ: '+e.message;render()}
+}
+
 async function login(){
   const e=$('#em').value.trim(),p=$('#pw').value;err='';
   try{await auth.signInWithEmailAndPassword(e,p)}catch(x){err='อีเมลหรือรหัสผ่านไม่ถูกต้อง';return render()}
-  try{const r=await sb.auth.signInWithPassword({email:e,password:p});if(r.error)throw r.error}catch(x){alert('เข้า Supabase ไม่ได้ (จะดูรูปเอกสารไม่ได้): สร้างผู้ใช้อีเมลเดียวกันใน Supabase Auth ก่อน')}
+  try{await sb.auth.signInWithPassword({email:e,password:p})}catch(x){}
 }
+
 async function load(){
   try{
-    B=(await db.collection('bookings').get()).docs.map(d=>d.data());
-    X=(await db.collection('expenses').get()).docs.map(d=>({id:d.id,...d.data()}));
+    const [bq,xq,sq]=await Promise.all([
+      db.collection('bookings').get(),
+      db.collection('expenses').get(),
+      db.collection('settings').doc('inventory').get()
+    ]);
+    B=bq.docs.map(d=>d.data());
+    X=xq.docs.map(d=>({id:d.id,...d.data()}));
+    filmStock=sq.exists&&typeof sq.data().filmStock==='number'?sq.data().filmStock:10;
   }catch(e){err='โหลดข้อมูลไม่สำเร็จ: '+e.message}
-  render()}
+  render();
+}
+
+async function saveStock(val){
+  const n=Math.max(0,parseInt(val)||0);
+  try{
+    await db.collection('settings').doc('inventory').set({filmStock:n},{merge:true});
+    filmStock=n;
+    alert('บันทึกสต็อกฟิล์มเป็น '+n+' กล่องเรียบร้อยแล้วค่ะ');
+    render();
+  }catch(e){alert('บันทึกสต็อกไม่สำเร็จ: '+e.message)}
+}
+async function boot(){
+  try{
+    const cdn='https://cloudflare.com';
+    const sbUrl='https://jsdelivr.net';
+    if(!window.firebase){
+      await loadScript(cdn+'firebase-app-compat.min.js');
+      await loadScript(cdn+'firebase-auth-compat.min.js');
+      await loadScript(cdn+'firebase-firestore-compat.min.js');
+    }
+    if(!window.supabase)await loadScript(sbUrl);
+    FIREBASE_CONFIG.authDomain='https://firebaseapp.com';
+    if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+    auth=firebase.auth();db=firebase.firestore();
+    sb=supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.anonKey);
+    auth.onAuthStateChanged(u=>{user=u;u?load():render()});
+  }catch(e){err='โหลดระบบไม่สำเร็จ: '+e.message;render()}
+}
+
 async function setS(id,s){
   const b=B.find(x=>x.id==id);if(!b||!confirm('เปลี่ยนสถานะเป็น "'+LB[s]+'" ?'))return;
   try{
     const bt=db.batch();bt.update(db.collection('bookings').doc(id),{status:s});
-    if(b.cam&&(s=='returned'||s=='cancelled'))b.dates.forEach(d=>bt.delete(db.collection('availability').doc(b.cam+'_'+d)));
+    if(b.cam&&(s=='returned'||s=='cancelled')&&b.dates)b.dates.forEach(d=>bt.delete(db.collection('availability').doc(b.cam+'_'+d)));
     const lr=db.collection('lookup').doc(b.phone),ld=await lr.get();
     if(ld.exists)bt.set(lr,{items:ld.data().items.map(i=>i.id==id?{...i,status:s}:i)});
     await bt.commit();b.status=s;render();
-  }catch(e){alert('บันทึกไม่สำเร็จ: '+e.message)}}
+  }catch(e){alert('บันทึกไม่สำเร็จ: '+e.message)}
+}
+
 async function showDoc(id,k){
   const b=B.find(x=>x.id==id),p=b&&b.docs&&b.docs[k];if(!p)return;
   const r=await sb.storage.from(SUPABASE_CONFIG.bucket).createSignedUrl(p,300);
   if(r.error)return alert('เปิดรูปไม่ได้: '+r.error.message);
-  lb.querySelector('img').src=r.data.signedUrl;lb.style.display='flex'}
+  lb.querySelector('img').src=r.data.signedUrl;lb.style.display='flex';
+}
+
 async function addX(){
   const d=$('#xd').value,l=$('#xl').value.trim(),a=Number($('#xa').value);
   if(!d||!l||!(a>0))return alert('กรอกวันที่ รายการ และจำนวนเงินให้ครบ');
-  await db.collection('expenses').add({date:d,label:l,amount:a});await load()}
+  await db.collection('expenses').add({date:d,label:l,amount:a});await load();
+}
 async function delX(id){if(confirm('ลบรายการรายจ่ายนี้?')){await db.collection('expenses').doc(id).delete();await load()}}
+
 const dl=b=>b.delivery=='meet'?'นัดรับ: '+esc(b.place||'ตกลงทางแชต'):b.delivery=='shop'?'รับที่หน้าร้าน':'ไรเดอร์: '+esc(b.addr);
 const rd=b=>b.rd=='meet'?'นัดคืน: '+esc(b.rplace||'ตกลงทางแชต'):b.rd=='rider'?'ส่งคืนด้วยไรเดอร์':'คืนที่หน้าร้าน';
+
 function card(b){
   const s=st(b),acts=s=='pending'?[['confirmed','✅ ยืนยันคิว'],['cancelled','ยกเลิก']]:s=='confirmed'?[['returned','📦 คืนกล้องแล้ว/เสร็จสิ้น'],['cancelled','ยกเลิก']]:[];
-  return `<div class="tk"><div class="row"><b style="font-size:17px">${esc(b.camName||'ฟิล์ม/ปริ้นท์รูป')}</b><span class="tag ${s}">${LB[s]}</span></div>
+  const itemTitle=b.camName||(b.film?`ฟิล์มโพลารอยด์ ${b.film} กล่อง`:`ปริ้นท์รูปโพลารอยด์ ${b.pr} ใบ`);
+  return `<div class="tk"><div class="row"><b style="font-size:17px">${esc(itemTitle)}</b><span class="tag ${s}">${LB[s]}</span></div>
   <div>👤 ${esc(b.name)} · <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a> <span class="mut">#${esc(b.id)}</span></div>
-  ${b.cam?`<div>📅 รับ ${fmt(b.start)} ${esc(b.time)} น. → คืน ${fmt(b.end)} (${b.days} วัน)</div>`:`<div>🛍️ ${b.film?'ฟิล์ม '+b.film+' กล่อง ':''}${b.pr?'ปริ้นท์ '+b.pr+' รูป':''}</div>`}
+  ${b.backupPhone?`<div>☎️ เบอร์สำรอง: <a href="tel:${esc(b.backupPhone)}">${esc(b.backupPhone)}</a> (${esc(b.backupRel||'-')})</div>`:''}
+  ${b.cam?`<div>📅 รับ ${fmt(b.start)} ${esc(b.time)} น. → คืน ${fmt(b.end)} ${esc(b.time)} น. (${b.days} วัน)</div>`:''}
+  ${b.cam&&b.film?`<div>🎞️ ซื้อฟิล์มเพิ่ม: <b>${b.film} กล่อง</b></div>`:''}
   <div>📦 รับ: ${dl(b)}</div>${b.cam?`<div>↩️ คืน: ${rd(b)}</div>`:''}
   <div>💰 ${baht(b.net)} ${b.dep?`<span class="mut">(รวมมัดจำ ${baht(b.dep)}${b.disc?' · '+esc(b.promoName):''})</span>`:''} ${b.rulesAccepted?'<span class="mut">· ยอมรับกฎแล้ว</span>':''}</div>
   <div class="btns">${Object.keys(b.docs||{}).filter(k=>b.docs[k]).map(k=>`<button onclick="showDoc('${esc(b.id)}','${k}')">🖼️ ${DOC[k]||k}</button>`).join('')}</div>
-  <div class="btns">${acts.map(a=>`<button class="${a[0]=='cancelled'?'bad':'pri'}" onclick="setS('${esc(b.id)}','${a[0]}')">${a[1]}</button>`).join('')}</div></div>`}
+  <div class="btns">${acts.map(a=>`<button class="${a[0]=='cancelled'?'bad':'pri'}" onclick="setS('${esc(b.id)}','${a[0]}')">${a[1]}</button>`).join('')}</div></div>`;
+}
+
 function viewQ(){
   const key=b=>b.start||new Date(b.created).toISOString().slice(0,10);
   const L=B.filter(b=>flt=='all'||['pending','confirmed'].includes(st(b))).sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:a.created-b.created);
-  let h=`<select onchange="flt=this.value;render()"><option value="open" ${flt=='open'?'selected':''}>คิวที่ยังไม่เสร็จ</option><option value="all" ${flt=='all'?'selected':''}>ทั้งหมด</option></select>`,last='';
+  let h=`<div class="tk" style="background:var(--pk)"><div class="row"><div><b>🎞️ สต็อกฟิล์มโพลารอยด์ (กล่องละ 320.-)</b><div class="mut">ลูกค้าจะเห็นจำนวนคงเหลือแบบเรียลไทม์บนหน้าเว็บ</div></div><div style="display:flex;gap:6px;align-items:center"><input type="number" id="stk" min="0" value="${filmStock}" style="width:80px;text-align:center;font-weight:700"><button class="pri" onclick="saveStock($('#stk').value)">บันทึก</button></div></div></div>
+  <select onchange="flt=this.value;render()"><option value="open" ${flt=='open'?'selected':''}>คิวที่ยังไม่เสร็จ</option><option value="all" ${flt=='all'?'selected':''}>ทั้งหมด</option></select>`,last='';
   if(!L.length)h+='<p class="mut" style="text-align:center">ยังไม่มีรายการ</p>';
   L.forEach(b=>{const k=key(b);if(k!=last){last=k;h+=`<div class="day ${k==TODAY?'today':''}">📅 ${fmt(k)}${k==TODAY?' (วันนี้)':''}</div>`}h+=card(b)});
-  return h}
+  return h;
+}
+
 function viewS(){
   const inM=d=>!mo||String(d).startsWith(mo),mb=B.filter(b=>st(b)!='cancelled'&&inM(new Date(b.created).toISOString().slice(0,7)));
   const rev=mb.reduce((s,b)=>s+(b.net-(b.dep||0)),0),held=B.filter(b=>['pending','confirmed'].includes(st(b))).reduce((s,b)=>s+(b.dep||0),0);
@@ -124,14 +198,16 @@ function viewS(){
   <div class="tk"><div class="mut">รายจ่ายร้าน</div><div class="big bad">${baht(exp)}</div></div>
   <div class="tk"><div class="mut">กำไรสุทธิ</div><div class="big" style="color:${pf<0?'var(--bad)':'var(--ok)'}">${baht(pf)}</div></div></div>
   <h2>เพิ่มรายจ่าย</h2><div class="f"><input type="date" id="xd" value="${TODAY}"><input id="xl" placeholder="เช่น ค่าไรเดอร์ / ซื้อฟิล์ม / ซ่อม"><input id="xa" type="number" inputmode="decimal" placeholder="บาท"><button class="pri" onclick="addX()">เพิ่ม</button></div>
-  <h2>รายการรายจ่าย</h2>${xs.map(x=>`<div class="tk row"><span>${esc(x.date)} · ${esc(x.label)}</span><span><b>${baht(x.amount)}</b> <button class="bad" onclick="delX('${esc(x.id)}')">ลบ</button></span></div>`).join('')||'<p class="mut">ยังไม่มีรายจ่าย</p>'}
-  <p class="mut">รายรับนับจากออเดอร์ที่ไม่ถูกยกเลิก (ยอดโอนสุทธิ − มัดจำ) · ค่าปรับที่เก็บจากลูกค้าตอนคืนกล้องยังไม่รวมในตัวเลขนี้</p>`}
+  <h2>รายการรายจ่าย</h2>${xs.map(x=>`<div class="tk row"><span>${esc(x.date)} · ${esc(x.label)}</span><span><b>${baht(x.amount)}</b> <button class="bad" onclick="delX('${esc(x.id)}')">ลบ</button></span></div>`).join('')||'<p class="mut">ยังไม่มีรายจ่าย</p>'}`;
+}
+
 function render(){
   const a=$('#app');
   if(!user){a.innerHTML=`<div class="tk" style="max-width:380px;margin:40px auto"><h1>🔐 แอดมิน srylk_camera</h1><p class="mut">เข้าสู่ระบบด้วยอีเมลเจ้าของร้าน</p><label>อีเมล</label><input id="em" type="email" autocomplete="username"><label style="display:block;margin-top:8px">รหัสผ่าน</label><input id="pw" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()">${err?`<p class="bad">${esc(err)}</p>`:''}<button class="pri" style="width:100%;margin-top:12px" onclick="login()">เข้าสู่ระบบ</button></div>`;return}
   a.innerHTML=`<div class="bar"><h1>📷 srylk_camera แอดมิน</h1><span><button onclick="load()">รีเฟรช</button> <button onclick="auth.signOut();sb.auth.signOut()">ออก</button></span></div>${err?`<p class="bad">${esc(err)}</p>`:''}
-  <div class="tabs"><button class="${tab=='q'?'pri':''}" onclick="tab='q';render()">คิวเช่า & ออเดอร์</button><button class="${tab=='s'?'pri':''}" onclick="tab='s';render()">สรุปรายรับ-รายจ่าย</button></div>${tab=='q'?viewQ():viewS()}`}
-render();
+  <div class="tabs"><button class="${tab=='q'?'pri':''}" onclick="tab='q';render()">คิวเช่า &amp; สต็อก</button><button class="${tab=='s'?'pri':''}" onclick="tab='s';render()">สรุปรายรับ-รายจ่าย</button></div>${tab=='q'?viewQ():viewS()}`;
+}
+render();boot();
 </script>
 </body>
 </html>
