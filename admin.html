@@ -5,23 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>srylk_camera | แอดมิน</title>
-<link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{--bg:#fff1e8;--card:#fffaf4;--pk:#ffd3df;--pk2:#ff9fb9;--ink:#4b2a39;--mut:#8d6a79;--ok:#2f9e63;--bad:#d84a6a;--ln:#4b2a39;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#2a1d24;--card:#38272f;--pk:#5b3445;--pk2:#e07a9b;--ink:#ffe8ef;--mut:#c9a3b2;--ln:#ffe8ef}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Mali','Noto Sans Thai',system-ui,sans-serif;font-size:15px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5}
 #app{max-width:900px;margin:0 auto;padding:14px 14px 40px}
 h1{font-size:21px;margin:0}h2{font-size:17px;margin:14px 0 6px}
 button,.btn{font:inherit;color:var(--ink);background:var(--pk);border:2px solid var(--ln);border-radius:14px;padding:7px 13px;cursor:pointer;text-decoration:none}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pk2);outline-offset:2px}
 .pri{background:var(--pk2);font-weight:700}.bad{color:var(--bad)}
 .bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}
 input,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ln);border-radius:12px;padding:8px;width:100%}
 .tk{position:relative;background:var(--card);border:2px solid var(--ln);border-radius:18px;padding:12px;margin-bottom:12px}
-.tk::before,.tk::after{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;background:var(--bg);border:2px solid var(--ln);border-radius:50%}
-.tk::before{left:-10px}.tk::after{right:-10px}
 .row{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .tag{font-size:12px;border:1.5px solid var(--ln);border-radius:20px;padding:0 10px;background:var(--pk)}
 .tag.confirmed{background:#cdeedc;color:#173}.tag.returned{background:#ddd;color:#333}.tag.cancelled{background:var(--bad);color:#fff}
@@ -38,26 +33,21 @@ input,select{font:inherit;color:var(--ink);background:var(--card);border:2px sol
 <body>
 <div id="app"></div>
 <div id="lb"><img alt="เอกสาร"><button onclick="lb.style.display='none'">ปิด</button></div>
-<script src="https://cloudflare.com"></script>
-<script src="https://cloudflare.com"></script>
-<script src="https://cloudflare.com"></script>
-<script src="https://jsdelivr.net"></script>
 <script>
-const H1='https://', H5='qdxhadubnykuzanhvhlm.supabase.co';
+const P = 'https:' + '//';
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyDJmPK_9lez2IY7rSHz0uHxj97vM5McXQg",
-  authDomain: "https://firebaseapp.com",
+  authDomain: "srylk-camera." + "firebaseapp.com",
   projectId: "srylk-camera",
   storageBucket: "srylk-camera.firebasestorage.app",
   messagingSenderId: "339566222257",
   appId: "1:339566222257:web:bc1c7808c513fe511c7b90"
 };
 const SUPABASE_CONFIG = {
-  url: H1+H5,
+  url: P + "qdxhadubnykuzanhvhlm." + "supabase.co",
   anonKey: "sb_publishable_ANlUJreXPYC4D1IT5NC7cg_ecF6OlIU",
   bucket: "rental-docs"
 };
-
 const $=s=>document.querySelector(s),lb=$('#lb');
 const esc=s=>String(s??'').replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
 const baht=n=>'฿'+Number(n||0).toLocaleString('en-US');
@@ -66,35 +56,31 @@ const TODAY=iso(new Date());
 const fmt=s=>new Date(s+'T00:00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'});
 const LB={pending:'รอยืนยัน',confirmed:'ยืนยันคิวแล้ว',returned:'คืนกล้องแล้ว/เสร็จสิ้น',cancelled:'ยกเลิก'};
 const DOC={id:'บัตร ปชช.',line:'แคป LINE',ig:'แคป IG',fb:'แคป FB',promo:'หลักฐานโปรโมชั่น',slip:'สลิปโอนเงิน'};
-const st=b=>b.status=='active'?'pending':b.status;
-
-let B=[],X=[],filmStock=10,tab='q',flt='open',mo='',user=null,err='';
+const st=b=>b.status=='active'?'pending':(b.status||'pending');
+let B=[],X=[],filmStock=10,tab='q',flt='open',mo='',user=null,err='',ready=false;
 let auth,db,sb;
 const loadScript=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
-
 async function boot(){
   try{
-    if(!window.firebase){
-      await loadScript('https://cloudflare.com');
-      await loadScript('https://cloudflare.com');
-      await loadScript('https://cloudflare.com');
-    }
-    if(!window.supabase){
-      await loadScript('https://jsdelivr.net');
-    }
+    const fbCdn = P + 'cdnjs.cloudflare.' + 'com/ajax/libs/firebase/10.12.2/';
+    const sbCdn = P + 'cdn.jsdelivr.' + 'net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+    await loadScript(fbCdn + 'firebase-app-compat.min.js');
+    await loadScript(fbCdn + 'firebase-auth-compat.min.js');
+    await loadScript(fbCdn + 'firebase-firestore-compat.min.js');
+    await loadScript(sbCdn);
     if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
     auth=firebase.auth();db=firebase.firestore();
     sb=supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.anonKey);
+    ready=true;
     auth.onAuthStateChanged(u=>{user=u;u?load():render()});
   }catch(e){err='โหลดระบบไม่สำเร็จ: '+e.message;render()}
 }
-
 async function login(){
+  if(!ready){alert('ระบบกำลังโหลด กรุณารอสักครู่แล้วกดใหม่ค่ะ');return}
   const e=$('#em').value.trim(),p=$('#pw').value;err='';
-  try{await auth.signInWithEmailAndPassword(e,p)}catch(x){err='อีเมลหรือรหัสผ่านไม่ถูกต้อง';return render()}
+  try{await auth.signInWithEmailAndPassword(e,p)}catch(x){err='อีเมลหรือรหัสผ่านไม่ถูกต้อง: '+x.message;return render()}
   try{await sb.auth.signInWithPassword({email:e,password:p})}catch(x){}
 }
-
 async function load(){
   try{
     const [bq,xq,sq]=await Promise.all([
@@ -108,34 +94,13 @@ async function load(){
   }catch(e){err='โหลดข้อมูลไม่สำเร็จ: '+e.message}
   render();
 }
-
 async function saveStock(val){
   const n=Math.max(0,parseInt(val)||0);
   try{
     await db.collection('settings').doc('inventory').set({filmStock:n},{merge:true});
-    filmStock=n;
-    alert('บันทึกสต็อกฟิล์มเป็น '+n+' กล่องเรียบร้อยแล้วค่ะ');
-    render();
+    filmStock=n;alert('บันทึกสต็อกฟิล์มเป็น '+n+' กล่องเรียบร้อยแล้วค่ะ');render();
   }catch(e){alert('บันทึกสต็อกไม่สำเร็จ: '+e.message)}
 }
-async function boot(){
-  try{
-    const cdn='https://cloudflare.com';
-    const sbUrl='https://jsdelivr.net';
-    if(!window.firebase){
-      await loadScript(cdn+'firebase-app-compat.min.js');
-      await loadScript(cdn+'firebase-auth-compat.min.js');
-      await loadScript(cdn+'firebase-firestore-compat.min.js');
-    }
-    if(!window.supabase)await loadScript(sbUrl);
-    FIREBASE_CONFIG.authDomain='https://firebaseapp.com';
-    if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
-    auth=firebase.auth();db=firebase.firestore();
-    sb=supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.anonKey);
-    auth.onAuthStateChanged(u=>{user=u;u?load():render()});
-  }catch(e){err='โหลดระบบไม่สำเร็จ: '+e.message;render()}
-}
-
 async function setS(id,s){
   const b=B.find(x=>x.id==id);if(!b||!confirm('เปลี่ยนสถานะเป็น "'+LB[s]+'" ?'))return;
   try{
@@ -146,38 +111,33 @@ async function setS(id,s){
     await bt.commit();b.status=s;render();
   }catch(e){alert('บันทึกไม่สำเร็จ: '+e.message)}
 }
-
 async function showDoc(id,k){
   const b=B.find(x=>x.id==id),p=b&&b.docs&&b.docs[k];if(!p)return;
   const r=await sb.storage.from(SUPABASE_CONFIG.bucket).createSignedUrl(p,300);
   if(r.error)return alert('เปิดรูปไม่ได้: '+r.error.message);
   lb.querySelector('img').src=r.data.signedUrl;lb.style.display='flex';
 }
-
 async function addX(){
   const d=$('#xd').value,l=$('#xl').value.trim(),a=Number($('#xa').value);
   if(!d||!l||!(a>0))return alert('กรอกวันที่ รายการ และจำนวนเงินให้ครบ');
   await db.collection('expenses').add({date:d,label:l,amount:a});await load();
 }
 async function delX(id){if(confirm('ลบรายการรายจ่ายนี้?')){await db.collection('expenses').doc(id).delete();await load()}}
-
 const dl=b=>b.delivery=='meet'?'นัดรับ: '+esc(b.place||'ตกลงทางแชต'):b.delivery=='shop'?'รับที่หน้าร้าน':'ไรเดอร์: '+esc(b.addr);
 const rd=b=>b.rd=='meet'?'นัดคืน: '+esc(b.rplace||'ตกลงทางแชต'):b.rd=='rider'?'ส่งคืนด้วยไรเดอร์':'คืนที่หน้าร้าน';
-
 function card(b){
   const s=st(b),acts=s=='pending'?[['confirmed','✅ ยืนยันคิว'],['cancelled','ยกเลิก']]:s=='confirmed'?[['returned','📦 คืนกล้องแล้ว/เสร็จสิ้น'],['cancelled','ยกเลิก']]:[];
   const itemTitle=b.camName||(b.film?`ฟิล์มโพลารอยด์ ${b.film} กล่อง`:`ปริ้นท์รูปโพลารอยด์ ${b.pr} ใบ`);
   return `<div class="tk"><div class="row"><b style="font-size:17px">${esc(itemTitle)}</b><span class="tag ${s}">${LB[s]}</span></div>
   <div>👤 ${esc(b.name)} · <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a> <span class="mut">#${esc(b.id)}</span></div>
   ${b.backupPhone?`<div>☎️ เบอร์สำรอง: <a href="tel:${esc(b.backupPhone)}">${esc(b.backupPhone)}</a> (${esc(b.backupRel||'-')})</div>`:''}
-  ${b.cam?`<div>📅 รับ ${fmt(b.start)} ${esc(b.time)} น. → คืน ${fmt(b.end)} ${esc(b.time)} น. (${b.days} วัน)</div>`:''}
+  ${b.cam?`<div>📅 รับ ${fmt(b.start)} ${esc(b.time||'')} น. → คืน ${fmt(b.end)} ${esc(b.time||'')} น. (${b.days} วัน)</div>`:''}
   ${b.cam&&b.film?`<div>🎞️ ซื้อฟิล์มเพิ่ม: <b>${b.film} กล่อง</b></div>`:''}
   <div>📦 รับ: ${dl(b)}</div>${b.cam?`<div>↩️ คืน: ${rd(b)}</div>`:''}
   <div>💰 ${baht(b.net)} ${b.dep?`<span class="mut">(รวมมัดจำ ${baht(b.dep)}${b.disc?' · '+esc(b.promoName):''})</span>`:''} ${b.rulesAccepted?'<span class="mut">· ยอมรับกฎแล้ว</span>':''}</div>
   <div class="btns">${Object.keys(b.docs||{}).filter(k=>b.docs[k]).map(k=>`<button onclick="showDoc('${esc(b.id)}','${k}')">🖼️ ${DOC[k]||k}</button>`).join('')}</div>
   <div class="btns">${acts.map(a=>`<button class="${a[0]=='cancelled'?'bad':'pri'}" onclick="setS('${esc(b.id)}','${a[0]}')">${a[1]}</button>`).join('')}</div></div>`;
 }
-
 function viewQ(){
   const key=b=>b.start||new Date(b.created).toISOString().slice(0,10);
   const L=B.filter(b=>flt=='all'||['pending','confirmed'].includes(st(b))).sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:a.created-b.created);
@@ -187,7 +147,6 @@ function viewQ(){
   L.forEach(b=>{const k=key(b);if(k!=last){last=k;h+=`<div class="day ${k==TODAY?'today':''}">📅 ${fmt(k)}${k==TODAY?' (วันนี้)':''}</div>`}h+=card(b)});
   return h;
 }
-
 function viewS(){
   const inM=d=>!mo||String(d).startsWith(mo),mb=B.filter(b=>st(b)!='cancelled'&&inM(new Date(b.created).toISOString().slice(0,7)));
   const rev=mb.reduce((s,b)=>s+(b.net-(b.dep||0)),0),held=B.filter(b=>['pending','confirmed'].includes(st(b))).reduce((s,b)=>s+(b.dep||0),0);
@@ -200,7 +159,6 @@ function viewS(){
   <h2>เพิ่มรายจ่าย</h2><div class="f"><input type="date" id="xd" value="${TODAY}"><input id="xl" placeholder="เช่น ค่าไรเดอร์ / ซื้อฟิล์ม / ซ่อม"><input id="xa" type="number" inputmode="decimal" placeholder="บาท"><button class="pri" onclick="addX()">เพิ่ม</button></div>
   <h2>รายการรายจ่าย</h2>${xs.map(x=>`<div class="tk row"><span>${esc(x.date)} · ${esc(x.label)}</span><span><b>${baht(x.amount)}</b> <button class="bad" onclick="delX('${esc(x.id)}')">ลบ</button></span></div>`).join('')||'<p class="mut">ยังไม่มีรายจ่าย</p>'}`;
 }
-
 function render(){
   const a=$('#app');
   if(!user){a.innerHTML=`<div class="tk" style="max-width:380px;margin:40px auto"><h1>🔐 แอดมิน srylk_camera</h1><p class="mut">เข้าสู่ระบบด้วยอีเมลเจ้าของร้าน</p><label>อีเมล</label><input id="em" type="email" autocomplete="username"><label style="display:block;margin-top:8px">รหัสผ่าน</label><input id="pw" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()">${err?`<p class="bad">${esc(err)}</p>`:''}<button class="pri" style="width:100%;margin-top:12px" onclick="login()">เข้าสู่ระบบ</button></div>`;return}

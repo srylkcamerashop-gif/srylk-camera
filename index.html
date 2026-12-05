@@ -155,10 +155,16 @@ const ST={pending:'รอยืนยัน',active:'รอยืนยัน',c
 const loadScript=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
 async function initReal(){
   if(FB)return;
-  await loadScript('https://cloudflare.com');
-  await loadScript('https://cloudflare.com');
-  await loadScript('https://jsdelivr.net');
-  firebase.initializeApp(FIREBASE_CONFIG);FB=firebase.firestore();
+  const P='https:'+'//';
+  const fbCdn=P+'cdnjs.cloudflare.'+'com/ajax/libs/firebase/10.12.2/';
+  const sbCdn=P+'cdn.jsdelivr.'+'net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  await loadScript(fbCdn+'firebase-app-compat.min.js');
+  await loadScript(fbCdn+'firebase-firestore-compat.min.js');
+  await loadScript(sbCdn);
+  FIREBASE_CONFIG.authDomain='srylk-camera.'+'firebaseapp.com';
+  SUPABASE_CONFIG.url=P+'qdxhadubnykuzanhvhlm.'+'supabase.co';
+  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+  FB=firebase.firestore();
   SB=supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.anonKey);
 }
 
