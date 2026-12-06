@@ -79,7 +79,7 @@ const PRODUCT_IMG = {
 const SAMPLE_PHOTOS = { ixy30s:[], ixy31s:[], ixy930:[], m10:[], ixy210:[], mini13:[] };
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyDJmPK_9lez2IY7rSHz0uHxj97vM5McXQg",
-  authDomain: "https://firebaseapp.com",
+  authDomain: "srylk-camera." + "firebaseapp.com",
   projectId: "srylk-camera",
   storageBucket: "srylk-camera.firebasestorage.app",
   messagingSenderId: "339566222257",
@@ -169,7 +169,7 @@ async function initReal(){
 }
 
 const DB={
-  async fetchAllLive(){
+    async fetchAllLive(){
     await initReal();
     const [bq,sq]=await Promise.all([
       FB.collection('bookings').where('status','in',['pending','confirmed','shipped','active']).get(),
@@ -467,6 +467,12 @@ function vMy(){
 }
 async function search(){const p=($('#q').value||'').replace(/\D/g,'');if(p.length<9)return toast('กรุณากรอกเบอร์โทรให้ถูกต้อง');try{S.my=await DB.byPhone(p)}catch(e){toast('ค้นหาไม่สำเร็จ')}render();$('#q').value=p}
 async function cancelB(id){const b=S.my.find(x=>x.id===id);if(!b||!confirm('ยืนยันยกเลิกการจองนี้?'))return;try{await DB.cancel(b);b.status='cancelled';toast('ยกเลิกแล้ว คิวกลับมาว่าง')}catch(e){toast('ยกเลิกไม่สำเร็จ')}render()}
+render();
+syncLive();
+</script>
+</body>
+</html>
+
 
 render();syncLive();
 </script>
