@@ -150,7 +150,7 @@ function validPickupTimes(camId,sDate,eDate,allBookings){
 }
 
 let FB=null,SB=null;
-const isLive=s=>s==='pending'||s==='confirmed'||s==='active';
+const isLive=s=>s==='pending'||s==='confirmed'||s==='shipped'||s==='active';
 const ST={pending:'รอยืนยัน',active:'รอยืนยัน',confirmed:'ยืนยันคิวแล้ว',returned:'คืนกล้องแล้ว',cancelled:'ยกเลิกแล้ว'};
 const loadScript=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
 async function initReal(){
@@ -172,7 +172,7 @@ const DB={
   async fetchAllLive(){
     await initReal();
     const [bq,sq]=await Promise.all([
-      FB.collection('bookings').where('status','in',['pending','confirmed','active']).get(),
+      FB.collection('bookings').where('status','in',['pending','confirmed','shipped','active']).get(),
       FB.collection('settings').doc('inventory').get()
     ]);
     const bookings=bq.docs.map(d=>d.data());
